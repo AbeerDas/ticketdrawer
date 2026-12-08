@@ -55,7 +55,3 @@ The material is meant to be the same every night. A setlist for a comedy tour sp
 ### Does team loyalty break sports ratings?
 
 A fan of the losing side rates the night low. Maybe that is fine, since it is their diary. See `product/categories.md`.
-
-### What stack builds iPhone, Android and web from one codebase for free?
-
-See `research/free-stack.md`.

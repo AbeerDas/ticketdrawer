@@ -14,4 +14,4 @@ Expo (React Native) builds all three from one codebase and runs on a phone throu
 
 ## Findings
 
-Nothing yet.
+Decided on 8 December 2026. Expo for the app and Supabase for accounts, the database and storage. Prices and reasons are in `docs/rfc-v1.md`. Push alerts were not looked at, since v1 has none.

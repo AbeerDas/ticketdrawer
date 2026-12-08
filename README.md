@@ -2,35 +2,89 @@
 
 Letterboxd for live events. Log every concert, festival, comedy show or play you have been to, with that night's record, your photos and videos, ratings for each part of it, a ranked list of all of them, and a scrapbook that gets a sticker from every night.
 
-This repo is the thinking space before the build. Nothing here is decided yet. The markdown files are meant to grow into the blueprint and context an agent or a person builds from later.
+This repo is the thinking space before the build. It holds the plan, the research behind it and a clickable prototype. No app code exists yet.
+
+## Start here
+
+1. Read `docs/concept.md` for the idea in one page.
+2. Open the prototype. Download `prototypes/v0-concept/index.html` and open it in a browser. The concept sits on the left and a clickable phone on the right.
+3. Read `docs/rfc-v1.md` for what the first version is and how it gets built.
+4. Read `docs/decisions.md` for what is settled and what is still open.
+
+## The idea in short
+
+After a show, it scatters. Photos end up in the camera roll, the setlist is on a wiki and what you thought of the night is gone by morning. Tracking events before they happen is well covered by apps like Bandsintown. Keeping them after is not.
+
+TicketDrawer is where the night goes afterwards. The name comes from the drawer people keep old ticket stubs in.
+
+## What the first version does
+
+| In v1 | Not in v1 |
+| --- | --- |
+| An account, with sign in by Apple, Google or an email code | Friends, follows and a feed |
+| Logging a night, with a score per part and a place in your ranking | Sports |
+| Photos and short videos on each log | Lists, year in review, recommendations |
+| Shared event pages made by the first person who logs the night | Outside data such as Ticketmaster or setlist.fm |
+| A one-page scrapbook on your profile, with one sticker per event | Payments and memberships |
+| iPhone and Android, plus the same app on the web in a phone frame | A laptop layout |
+
+The app has three tabs.
+
+- **Diary.** One card per night with its photos, switched between by date and by rank.
+- **Log.** Find tonight's event or make its page, then rate it, rank it and add photos.
+- **Profile.** The scrapbook, where every night adds a sticker you can move, resize and swap.
+
+## How it gets built
+
+| Part | Pick |
+| --- | --- |
+| App for iPhone, Android and web | Expo, which is React Native with TypeScript |
+| Accounts, database and photo storage | Supabase |
+| Builds and app store submission | EAS, Expo's build service |
+| Crash reports | Sentry |
+
+It costs nothing to start. The Apple developer account is $99 a year, Google Play is $25 once and Supabase moves to $25 a month once real users arrive. Details and reasons are in `docs/rfc-v1.md`.
 
 ## Where things are
 
-| Folder | What it holds |
+| Path | What it holds |
 | --- | --- |
 | `docs/concept.md` | The idea in one page |
-| `docs/decisions.md` | What has been decided, what is still open, and why |
 | `docs/rfc-v1.md` | The plan for the first version, product and technical |
+| `docs/decisions.md` | What has been decided, what is still open, and why |
 | `docs/ideas.md` | Ideas for later, starting with ways to make money |
 | `docs/product/` | Screens, the ranking mechanic, what each kind of event records, and the data model |
-| `research/` | What we need to find out, one file per topic, with the questions and findings |
-| `prototypes/` | Clickable phone prototypes, once they exist |
+| `research/` | One file per topic with the questions and findings, plus the raw notes behind them |
+| `prototypes/` | Clickable phone prototypes |
+| `AGENTS.md` | How to work in this repo, for people and coding agents |
 
 ## Status
 
 | Area | State |
 | --- | --- |
 | Concept | First draft |
-| Decisions | Fourteen made, the rest open |
-| Research | Data sources, the catalogue flow, naming and agent setup done. Competitors has questions only. |
-| Prototypes | One clickable phone prototype in `prototypes/v0-concept/`, with wide diary cards, photos and videos, and the scrapbook |
+| Decisions | Fifteen made, eight open |
+| Research | Data sources, the catalogue flow, naming, the stack and agent setup done. Competitors has questions only. |
+| Prototype | One clickable phone prototype with diary cards, photos and videos, logging, ranking and the scrapbook |
+| App | Not started |
 
-## How the product is meant to ship
+## The biggest risks
 
-Phone first, on iPhone and Android. Then a web version that opens in a phone-shaped frame and later works properly on a laptop. Letterboxd took the opposite path, website first and apps after.
+- **People don't go out often.** Most people see a handful of shows a year, so the app has to be worth opening between them. The scrapbook is the bet.
+- **No catalogue of past events.** No free source lets a paid app keep past events, so people make event pages themselves. Nobody finds their show on day one.
+- **Artist stickers belong to someone.** Stickers found online are fine for testing with friends but not for a public launch.
 
-## Ground rules for this repo
+## Next steps
 
+1. Register ticketdrawer.app and the social handles.
+2. Show the prototype to five people who go to a lot of shows.
+3. Set up the Supabase project and the Apple and Google developer accounts.
+4. Start the Expo app with sign in, the diary and photo upload.
+5. Gather a first set of stickers for about 20 artists, kept in Supabase storage and never in this repo.
+
+## Ground rules
+
+- This repo is public. No keys, tokens or private data go in it.
 - Every claim in `research/` names its source and the date it was checked.
 - A decision moves from open to made in `docs/decisions.md` with one line on why.
-- Free first. Any data source or service that costs money says so and what the free tier allows.
+- Free first. Any service that costs money says so and what the free tier allows.

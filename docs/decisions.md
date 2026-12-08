@@ -22,13 +22,17 @@ One event, one entry is clear for a concert. A festival has twenty sets over thr
 
 One combined ranking is simple and makes for strong arguments. Separate rankings per category are fairer. A middle path is one ranking per category plus an "all time" list the person builds by hand. Decides the ranking screen. See `product/ranking.md`.
 
-### Where does each category's record come from?
+### Is the catalogue built by users?
 
-Setlists, fixtures and scores, casts, festival lineups. Each is a separate source with its own terms. Decides what is feasible for free. See `research/data-sources.md`.
+Research says it has to be. No free source covers past events with terms that allow a paid product, and theatre casts and comedy openers have no source at all. The proposal is open IDs from Wikidata, MusicBrainz and Foursquare as the skeleton, upcoming events looked up live from Ticketmaster, and everything else added by the person logging, with a source and a public edit history like setlist.fm. Open until the four cheap checks in `research/data-sources.md` are done.
 
-### What happens when the event is not in any catalogue?
+### How are hand-added events kept from duplicating?
 
-A local band at a bar, a school play, a pickup game. Options are letting people add events by hand, or only allowing catalogued ones. Hand-added events make duplicates. Decides moderation and the data model.
+If two people add the same local gig, they should land on one event. Decides moderation and the data model.
+
+### Is a setlist.fm deal worth chasing?
+
+Pre-filled setlists are the concert hook, and setlist.fm's terms bar commercial and competing use. Without a deal, setlists are typed in or pasted by the person logging.
 
 ### How do comedy and theatre avoid spoilers?
 

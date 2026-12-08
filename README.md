@@ -20,8 +20,8 @@ This repo is the thinking space before the build. Nothing here is decided yet. T
 | --- | --- |
 | Concept | First draft |
 | Decisions | Five made, the rest open |
-| Research | Questions written, no findings yet |
-| Prototypes | Not started |
+| Research | Data sources done, the other three topics have questions only |
+| Prototypes | One clickable concept and phone prototype in `prototypes/v0-concept/` |
 
 ## How the product is meant to ship
 

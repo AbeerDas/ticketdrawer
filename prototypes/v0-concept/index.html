@@ -1,0 +1,580 @@
+<meta charset="utf-8">
+<title>Encore</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout. Concept reads down the left, the phone prototype stays pinned on the right. Stacked on narrow screens, phone after the opener. */
+:root {
+  --paper: #ECEEF4;
+  --surface: #FFFFFF;
+  --sunk: #E2E5EE;
+  --ink: #181B31;
+  --muted: #5B5F7E;
+  --line: #D3D6E3;
+  --accent: #DE4428;
+  --accent-ink: #FFFFFF;
+  --loved: #1E7F55;
+  --fine: #9A6A12;
+  --meh: #A33A4C;
+  --phone: #0F1120;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F111C; --surface: #191C2B; --sunk: #232739; --ink: #ECEDF6; --muted: #9A9EBB;
+    --line: #2D3149; --accent: #FF6B4E; --accent-ink: #1A0D09; --loved: #4CC08B; --fine: #E0A93E; --meh: #F07A8E;
+    --phone: #05060C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F111C; --surface: #191C2B; --sunk: #232739; --ink: #ECEDF6; --muted: #9A9EBB;
+  --line: #2D3149; --accent: #FF6B4E; --accent-ink: #1A0D09; --loved: #4CC08B; --fine: #E0A93E; --meh: #F07A8E;
+  --phone: #05060C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.layout {
+  max-width: 1160px; margin: 0 auto; display: grid; gap: 32px 56px;
+  grid-template-columns: minmax(0, 1fr) 392px; grid-template-areas: "hero phone" "body phone";
+}
+.hero { grid-area: hero; }
+.phone-col { grid-area: phone; }
+.body { grid-area: body; min-width: 0; }
+.phone-sticky { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "phone" "body"; }
+  .phone-col { justify-self: center; width: 100%; max-width: 392px; }
+}
+
+/* Concept */
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 12vw, 136px); line-height: .86; letter-spacing: .01em; text-transform: uppercase; margin: 12px 0 20px; }
+h1 span { color: var(--accent); }
+.lede { font-size: 21px; line-height: 1.45; max-width: 34ch; margin: 0 0 12px; text-wrap: balance; }
+.lede-sub { color: var(--muted); max-width: 52ch; margin: 0; }
+.body section { padding-block: 28px; border-top: 1px solid var(--line); max-width: 640px; }
+h2 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 14px; text-wrap: balance; }
+.body p { margin: 0 0 12px; max-width: 62ch; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+@media (max-width: 560px) { .three { grid-template-columns: minmax(0, 1fr); } }
+.three div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.three b { display: block; font-family: var(--display); font-size: 22px; text-transform: uppercase; }
+.three span { color: var(--muted); font-size: 14px; }
+.table-wrap { overflow-x: auto; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+tr.us td { font-weight: 600; }
+.taps { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+.taps div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-variant-numeric: tabular-nums; }
+.taps b { font-family: var(--display); font-size: 28px; display: block; line-height: 1; }
+.taps span { font-size: 13px; color: var(--muted); }
+.open-list { margin: 0; padding-left: 20px; }
+.open-list li { margin-bottom: 8px; }
+.foot { font-size: 13px; color: var(--muted); }
+.out { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+/* Phone */
+.phone { width: 100%; height: 760px; background: var(--phone); border-radius: 46px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(10, 12, 30, .45); }
+.screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+.status { display: flex; justify-content: space-between; padding: 12px 26px 4px; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.view { flex: 1; overflow-y: auto; padding: 6px 16px 20px; }
+.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); padding: 6px 6px 16px; }
+.tabbar button { background: none; border: 0; padding: 8px 0 2px; font-size: 11px; color: var(--muted); display: grid; justify-items: center; gap: 3px; }
+.tabbar button[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.tabbar svg { width: 22px; height: 22px; }
+.tabbar .plus span.ic { width: 40px; height: 30px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 22px; line-height: 1; }
+
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 12px; }
+.top h3 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; margin: 0; }
+.top small { color: var(--muted); font-size: 12px; }
+.back { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 600; font-size: 14px; }
+.month { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+
+.stub { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0; margin-bottom: 8px; overflow: hidden; }
+.stub .date { align-self: stretch; display: grid; place-content: center; text-align: center; border-right: 2px dashed var(--line); padding: 10px 0; }
+.stub .date i { font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stub .date b { font-family: var(--display); font-size: 28px; line-height: 1; }
+.stub .what { padding: 10px 12px; min-width: 0; }
+.stub .what b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stub .what span { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stub .score { padding-right: 14px; font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: var(--sunk); border-radius: 4px; padding: 1px 6px; margin-right: 6px; color: var(--ink); vertical-align: 1px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.ev-title { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase; margin: 6px 0 4px; }
+.ev-sub { color: var(--muted); font-size: 14px; margin: 0; }
+.setlist { margin: 0; padding-left: 22px; font-size: 14px; }
+.setlist li { padding: 2px 0; }
+.setlist li.enc { list-style: none; margin-left: -22px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 8px; }
+.scoreline { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+.spoiler { width: 100%; background: var(--sunk); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; font-size: 14px; color: var(--muted); }
+.cast { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 14px; margin: 0; }
+.cast dt { color: var(--muted); }
+.cast dd { margin: 0; }
+.us-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-left: 6px; }
+
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.photos .ph { aspect-ratio: 1; border-radius: 8px; background-size: cover; background-position: center; max-width: 100%; }
+.ph.g1 { background-image: radial-gradient(circle at 30% 20%, #ff8a5c, transparent 55%), radial-gradient(circle at 75% 30%, #6d6bff, transparent 50%), linear-gradient(#1b1540, #07060f); }
+.ph.g2 { background-image: radial-gradient(circle at 60% 15%, #ffe08a, transparent 45%), radial-gradient(circle at 20% 70%, #ff4f81, transparent 50%), linear-gradient(#25102a, #0a0610); }
+.ph.g3 { background-image: radial-gradient(circle at 50% 30%, #7ff0d0, transparent 45%), linear-gradient(#0c2630, #05080c); }
+.add-photo { aspect-ratio: 1; border-radius: 8px; border: 1px dashed var(--muted); display: grid; place-items: center; font-size: 13px; color: var(--muted); cursor: pointer; text-align: center; padding: 4px; }
+.add-photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.part { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.part:last-child { border-bottom: 0; }
+.pips { display: flex; gap: 4px; }
+.pips button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); font-size: 12px; font-family: var(--mono); color: var(--muted); padding: 0; }
+.pips button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.bar { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; width: 110px; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; resize: vertical; }
+.search { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; margin-bottom: 4px; }
+
+.primary { width: 100%; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 14px; font-weight: 600; font-size: 16px; }
+.primary:disabled { opacity: .45; cursor: not-allowed; }
+.ghost { width: 100%; background: none; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-weight: 500; margin-top: 8px; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
+
+.bands { display: grid; gap: 10px; margin-top: 8px; }
+.bands button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 16px; display: grid; gap: 2px; }
+.bands b { font-family: var(--display); font-size: 26px; text-transform: uppercase; line-height: 1; }
+.bands span { font-size: 13px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 2px; }
+.dot.loved { background: var(--loved); } .dot.fine { background: var(--fine); } .dot.meh { background: var(--meh); }
+
+.vs { display: grid; gap: 10px; }
+.vs .pick { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 4px; min-height: 132px; align-content: center; }
+.vs .pick:hover { border-color: var(--ink); }
+.vs .pick .ev-title { font-size: 28px; }
+.vs .or { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+.progress { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.landed { text-align: center; padding-top: 30px; }
+.landed .big { font-family: var(--display); font-weight: 800; font-size: 108px; line-height: .9; font-variant-numeric: tabular-nums; }
+.landed .pos { font-size: 18px; margin: 10px 0 24px; }
+
+.seg { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+.seg button { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.rank-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 11px 0; }
+.rank-row .n { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-row b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-row span { font-size: 13px; color: var(--muted); }
+.rank-row .s { font-family: var(--display); font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+.stats b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; }
+.stats span { font-size: 12px; color: var(--muted); }
+.cand { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: grid; gap: 2px; }
+.cand b { font-weight: 600; }
+.cand span { font-size: 13px; color: var(--muted); }
+.reset { display: block; margin: 12px auto 0; background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { .view { scroll-behavior: smooth; } }
+</style>
+
+<div class="layout">
+  <header class="hero">
+    <div class="eyebrow">Idea in progress · December 2026</div>
+    <h1>Encore<span>.</span></h1>
+    <p class="lede">A diary for every live event you have been to.</p>
+    <p class="lede-sub">Log the night's setlist, score or cast. Add your photos. Rate each part of it, then rank it against everything else you have seen. Letterboxd did this for films. Nothing does it for nights out yet.</p>
+  </header>
+
+  <div class="phone-col">
+    <div class="phone-sticky">
+      <div class="phone" aria-label="Encore prototype">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>Encore</span></div>
+          <div class="view" id="view"></div>
+          <nav class="tabbar" id="tabbar" aria-label="Prototype tabs"></nav>
+        </div>
+      </div>
+      <button class="reset" id="reset" type="button">Reset the prototype</button>
+    </div>
+  </div>
+
+  <main class="body">
+    <section>
+      <h2>After the show, it scatters</h2>
+      <p>Photos end up in the camera roll. The setlist is on a wiki. The score is in a sports app. What you thought of the night is gone by morning. A year later you can't say which show was better, or even when you went.</p>
+    </section>
+
+    <section>
+      <h2>Three screens carry it</h2>
+      <p>Try each one in the phone. Tap the plus to log tonight's show.</p>
+      <div class="three">
+        <div><b>Diary</b><span>Every event you have been to, by date and venue.</span></div>
+        <div><b>Log and rate</b><span>The night's record, your photos, a score for each part.</span></div>
+        <div><b>Rank</b><span>A few either/or picks place it in your list.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ranking without picking a score</h2>
+      <p>Nobody has to decide a night was a 7.4. First you say whether you loved it, thought it was fine or didn't love it. Then Encore shows it beside a show you already ranked and asks which night was better. Each pick halves the places it could go, so it lands in a few taps. Its score out of 10 comes from where it lands.</p>
+      <div class="taps">
+        <div><b>3 taps</b><span>with 7 shows ranked</span></div>
+        <div><b>6 taps</b><span>with 63 shows ranked</span></div>
+        <div><b>9 taps</b><span>with 511 shows ranked</span></div>
+      </div>
+      <p>Rating the parts says why a night worked. A great setlist with a dead crowd doesn't have to average out to a three. The ranking says where it stands. Beli works this way for restaurants.</p>
+    </section>
+
+    <section>
+      <h2>Five kinds of night</h2>
+      <p>Encore covers every live event from the start. Each kind keeps a different record and rates different parts.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kind</th><th>The night's record</th><th>Parts to rate</th><th>Hard part</th></tr></thead>
+          <tbody>
+            <tr><td>Concert</td><td>Setlist, openers</td><td>Opener, setlist, performance, production, crowd</td><td>Every night differs</td></tr>
+            <tr><td>Festival</td><td>Sets you saw, by day and stage</td><td>Lineup, best set, production, crowd, site</td><td>One entry or twenty</td></tr>
+            <tr><td>Game</td><td>Final score, what was at stake</td><td>Game, atmosphere, crowd, venue</td><td>Loyalty skews ratings</td></tr>
+            <tr><td>Comedy</td><td>Tour, openers</td><td>Material, delivery, crowd, venue</td><td>Spoilers</td></tr>
+            <tr><td>Theatre</td><td>Cast that night, understudies</td><td>Cast, staging, production, venue</td><td>Nights look alike</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where it sits</h2>
+      <p>Tracking events before they happen is well covered. Keeping them after is not.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Does</th><th>Lacks</th></tr></thead>
+          <tbody>
+            <tr><td>Bandsintown</td><td>Follow artists, alerts, tickets</td><td>Anything after the show</td></tr>
+            <tr><td>setlist.fm</td><td>Setlists night by night</td><td>A personal or social layer</td></tr>
+            <tr><td>Concert Archives</td><td>Logging shows you went to</td><td>Ratings and friends are thin</td></tr>
+            <tr><td>Beli</td><td>Ranking head to head</td><td>Only restaurants</td></tr>
+            <tr><td>Instagram, TikTok</td><td>Posting "I was there"</td><td>Nothing permanent or comparable</td></tr>
+            <tr class="us"><td>Encore</td><td>Diary, record, photos, ratings by part, ranking</td><td>Not tickets, not discovery</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Still open</h2>
+      <ul class="open-list">
+        <li>Does a game rank against a concert, or does each kind keep its own list? The prototype keeps them apart.</li>
+        <li>Is a festival one entry, or one per set you saw?</li>
+        <li>Who fills in the night's record? No free source covers past events with terms a paid app can use, so the likely answer is the people logging, the way setlist.fm was built.</li>
+        <li>What happens with a local gig no catalogue knows about?</li>
+        <li>How do comedy and theatre entries avoid spoiling the show?</li>
+        <li>Is the name Encore free to use?</li>
+      </ul>
+    </section>
+
+    <section>
+      <p class="foot">Every performer, setlist, score and cast in the prototype is made up for the demo. The venues are real places used as examples. Notes and research live in the <a class="out" href="https://github.com/AbeerDas/encore" target="_blank" rel="noopener">encore repo ↗</a></p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const TODAY = "2026-12-07";
+  const KINDS = {
+    concert: { label: "Concert", plural: "concerts", parts: ["Opener", "Setlist", "Performance", "Production", "Crowd"] },
+    festival: { label: "Festival", plural: "festivals", parts: ["Lineup", "Best set", "Production", "Crowd", "Site"] },
+    game: { label: "Game", plural: "games", parts: ["Game", "Atmosphere", "Crowd", "Venue"] },
+    comedy: { label: "Comedy", plural: "comedy shows", parts: ["Material", "Delivery", "Crowd", "Venue"] },
+    theatre: { label: "Theatre", plural: "plays", parts: ["Cast", "Staging", "Production", "Venue"] }
+  };
+  const BANDS = {
+    loved: { label: "Loved it", hint: "Scores between 6.8 and 10", max: 10, min: 6.8, order: 0 },
+    fine: { label: "It was fine", hint: "Scores between 3.4 and 6.7", max: 6.7, min: 3.4, order: 1 },
+    meh: { label: "Didn't love it", hint: "Scores between 0 and 3.3", max: 3.3, min: 0, order: 2 }
+  };
+
+  function sampleEvents() {
+    return [
+      { id: "e1", kind: "concert", title: "Velvet Static", venue: "Brooklyn Steel", city: "Brooklyn", date: "2026-11-14", band: "loved", photos: ["g1", "g2"],
+        parts: { Opener: 3, Setlist: 5, Performance: 5, Production: 4, Crowd: 5 }, note: "Played the whole second album. Floor was shaking by the encore.",
+        record: { setlist: ["Static Bloom", "Halogen", "Cold Open", "Paper Moons", "Riverlight", "Tin Crown", "Late Bloomer"], encore: ["Halogen (reprise)", "Goodnight, Signal"] } },
+      { id: "e2", kind: "concert", title: "Kite Parade", venue: "The Fillmore", city: "San Francisco", date: "2026-10-25", band: "loved", photos: ["g3"],
+        parts: { Opener: 4, Setlist: 4, Performance: 5, Production: 3, Crowd: 4 }, note: "",
+        record: { setlist: ["Ferris", "Low Orbit", "June", "Weathervane", "Tall Grass"], encore: ["Kite Song"] } },
+      { id: "e3", kind: "game", title: "Harbor City FC vs Northgate United", venue: "Riverside Stadium", city: "Harbor City", date: "2026-10-03", band: "loved", photos: ["g2"],
+        parts: { Game: 4, Atmosphere: 5, Crowd: 5, Venue: 3 }, note: "Winner in the 89th minute.",
+        record: { score: "Harbor City 2, Northgate 1", stakes: "League match. Clinched top spot with one game left." } },
+      { id: "e4", kind: "theatre", title: "The Glass Orchard", venue: "Lyric Theatre", city: "New York", date: "2026-09-20", band: "fine", photos: [],
+        parts: { Cast: 4, Staging: 3, Production: 3, Venue: 4 }, note: "",
+        record: { cast: [["Iris", "Dana Whitlock", true], ["Thomas", "Rafael Ortiz", false], ["The Gardener", "Lena Bryce", false]] } },
+      { id: "e5", kind: "comedy", title: "Mara Quinn", venue: "The Basement Room", city: "New York", date: "2026-08-29", band: "loved", photos: [],
+        parts: { Material: 5, Delivery: 5, Crowd: 4, Venue: 3 }, note: "",
+        record: { tour: "Small Talk tour", openers: ["Sam Okafor"], bits: ["The dentist who won't stop asking questions", "Her dad's group chat", "Closing bit about the airport"] } },
+      { id: "e6", kind: "festival", title: "Lowtide Festival, Day 2", venue: "Pier 9", city: "Boston", date: "2026-07-18", band: "fine", photos: ["g1", "g3"],
+        parts: { Lineup: 4, "Best set": 5, Production: 3, Crowd: 2, Site: 2 }, note: "Morrow's set was the best thing all weekend. Lines were brutal.",
+        record: { sets: [["Morrow", "Main stage", true], ["Kite Parade", "Tent", false], ["Halcyon Rd", "Main stage", false]] } },
+      { id: "e7", kind: "concert", title: "Morrow", venue: "Union Transfer", city: "Philadelphia", date: "2026-06-20", band: "loved", photos: [],
+        parts: { Opener: 2, Setlist: 4, Performance: 4, Production: 4, Crowd: 3 }, note: "",
+        record: { setlist: ["Morning Of", "Weights", "Glasshouse", "Still Water"], encore: ["Again"] } },
+      { id: "e8", kind: "concert", title: "The Lantern Choir", venue: "Bowery Ballroom", city: "New York", date: "2026-06-06", band: "fine", photos: [],
+        parts: { Opener: 3, Setlist: 3, Performance: 4, Production: 2, Crowd: 3 }, note: "",
+        record: { setlist: ["Wick", "Hollow Hymn", "Copper Bells", "Vigil"], encore: [] } },
+      { id: "e9", kind: "concert", title: "Night Bus", venue: "Mercury Lounge", city: "New York", date: "2026-04-11", band: "meh", photos: [],
+        parts: { Opener: 4, Setlist: 2, Performance: 2, Production: 2, Crowd: 2 }, note: "Opener was better than the headliner.",
+        record: { setlist: ["Last Stop", "Fare", "Route 9"], encore: [] } }
+    ];
+  }
+  function sampleRanks() {
+    return { concert: ["e1", "e2", "e7", "e8", "e9"], game: ["e3"], theatre: ["e4"], comedy: ["e5"], festival: ["e6"] };
+  }
+  const TONIGHT = [
+    { id: "n1", kind: "concert", title: "Pale Harbour", venue: "Webster Hall", city: "New York", date: TODAY,
+      record: { setlist: ["Undertow", "Glass Coast", "Signal Fire", "Ferry Lights", "Slow Weather", "Low Tide Hymn"], encore: ["Harbour Song"] } },
+    { id: "n2", kind: "game", title: "Harbor City FC vs Eastbridge", venue: "Riverside Stadium", city: "Harbor City", date: TODAY,
+      record: { score: "Harbor City 3, Eastbridge 3", stakes: "Cup quarter-final. Harbor City won 4 to 2 on penalties." } },
+    { id: "n3", kind: "comedy", title: "Jules Moreno", venue: "The Basement Room", city: "New York", date: TODAY,
+      record: { tour: "Overthinking It tour", openers: ["Priya Lal"], bits: ["The smart fridge", "Moving back in with mum", "The wedding toast"] } }
+  ];
+
+  let S;
+  function fresh() {
+    S = { screen: "diary", events: sampleEvents(), ranks: sampleRanks(), entryId: null, draft: null, cmp: null, placed: null, rankKind: "concert", spoilerOpen: {}, query: "" };
+  }
+  fresh();
+
+  const view = document.getElementById("view");
+  const tabbar = document.getElementById("tabbar");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const byId = (id) => S.events.find((e) => e.id === id);
+  const d = (iso) => new Date(iso + "T12:00:00");
+  const mon = (iso) => d(iso).toLocaleDateString("en-US", { month: "short" });
+  const day = (iso) => d(iso).getDate();
+  const longDate = (iso) => d(iso).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+
+  function bandList(kind, band) { return S.ranks[kind].filter((id) => byId(id).band === band); }
+  function score(ev) {
+    const b = BANDS[ev.band], list = bandList(ev.kind, ev.band), j = list.indexOf(ev.id);
+    return (b.max - j * (b.max - b.min) / list.length).toFixed(1);
+  }
+  function position(ev) { return S.ranks[ev.kind].indexOf(ev.id) + 1; }
+
+  function go(screen, extra) { Object.assign(S, extra || {}, { screen }); render(); view.scrollTop = 0; }
+
+  const ICONS = {
+    diary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+    rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>',
+    profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
+  };
+  function renderTabs() {
+    const cur = ["diary", "entry"].includes(S.screen) ? "diary" : ["ranking"].includes(S.screen) ? "ranking" : S.screen === "profile" ? "profile" : "log";
+    tabbar.innerHTML =
+      `<button type="button" data-act="tab" data-to="diary" ${cur === "diary" ? 'aria-current="page"' : ""}>${ICONS.diary}Diary</button>` +
+      `<button type="button" data-act="tab" data-to="ranking" ${cur === "ranking" ? 'aria-current="page"' : ""}>${ICONS.rank}Rank</button>` +
+      `<button type="button" class="plus" data-act="tab" data-to="pick" ${cur === "log" ? 'aria-current="page"' : ""}><span class="ic" aria-hidden="true">+</span>Log</button>` +
+      `<button type="button" data-act="tab" data-to="profile" ${cur === "profile" ? 'aria-current="page"' : ""}>${ICONS.profile}Profile</button>`;
+  }
+
+  function stub(ev) {
+    return `<button type="button" class="stub" data-act="open" data-id="${ev.id}">
+      <span class="date"><i>${mon(ev.date)}</i><b>${day(ev.date)}</b></span>
+      <span class="what"><b>${esc(ev.title)}</b><span><span class="chip">${KINDS[ev.kind].label}</span>${esc(ev.venue)}</span></span>
+      <span class="score">${score(ev)}</span></button>`;
+  }
+
+  function diary() {
+    const evs = [...S.events].sort((a, b) => b.date.localeCompare(a.date));
+    let html = `<div class="top"><h3>Diary</h3><small>${evs.length} nights</small></div>`, lastMonth = "";
+    for (const ev of evs) {
+      const m = d(ev.date).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      if (m !== lastMonth) { html += `<div class="month">${m}</div>`; lastMonth = m; }
+      html += stub(ev);
+    }
+    return html;
+  }
+
+  function recordBlock(ev) {
+    const r = ev.record;
+    if (ev.kind === "concert") {
+      return `<div class="card"><p class="label">Setlist</p><ol class="setlist">${r.setlist.map((s) => `<li>${esc(s)}</li>`).join("")}${r.encore.length ? `<li class="enc">Encore</li>${r.encore.map((s) => `<li>${esc(s)}</li>`).join("")}` : ""}</ol></div>`;
+    }
+    if (ev.kind === "game") {
+      return `<div class="card"><p class="label">Final score</p><div class="scoreline">${esc(r.score)}</div><p class="ev-sub">${esc(r.stakes)}</p></div>`;
+    }
+    if (ev.kind === "theatre") {
+      return `<div class="card"><p class="label">Cast that night</p><dl class="cast">${r.cast.map(([role, who, us]) => `<dt>${esc(role)}</dt><dd>${esc(who)}${us ? '<span class="us-tag">Understudy</span>' : ""}</dd>`).join("")}</dl></div>`;
+    }
+    if (ev.kind === "comedy") {
+      const open = S.spoilerOpen[ev.id];
+      return `<div class="card"><p class="label">${esc(r.tour)}</p><p class="ev-sub" style="margin-bottom:10px">Opener ${esc(r.openers.join(", "))}</p>${open
+        ? `<ol class="setlist">${r.bits.map((b) => `<li>${esc(b)}</li>`).join("")}</ol>`
+        : `<button type="button" class="spoiler" data-act="spoil" data-id="${ev.id}">The set is hidden so it doesn't spoil the tour. Tap to show it.</button>`}</div>`;
+    }
+    return `<div class="card"><p class="label">Sets you saw</p><dl class="cast">${r.sets.map(([who, stage, best]) => `<dt>${esc(stage)}</dt><dd>${esc(who)}${best ? '<span class="us-tag">Best set</span>' : ""}</dd>`).join("")}</dl></div>`;
+  }
+
+  function photoTiles(ev) {
+    return ev.photos.map((p) => p.startsWith("g") ? `<div class="ph ${p}" role="img" aria-label="Sample photo"></div>` : `<div class="ph" style="background-image:url('${p}')" role="img" aria-label="Your photo"></div>`).join("");
+  }
+
+  function entry() {
+    const ev = byId(S.entryId), k = KINDS[ev.kind];
+    return `<button type="button" class="back" data-act="tab" data-to="diary">‹ Diary</button>
+      <div class="card">
+        <span class="chip">${k.label}</span>
+        <div class="ev-title">${esc(ev.title)}</div>
+        <p class="ev-sub">${esc(ev.venue)}, ${esc(ev.city)}<br>${longDate(ev.date)}</p>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div><p class="label" style="margin:0">Your ranking</p><div>${ordinal(position(ev))} of ${S.ranks[ev.kind].length} ${k.plural}</div><div class="hint" style="margin:2px 0 0"><span class="dot ${ev.band}"></span>${BANDS[ev.band].label}</div></div>
+        <div class="scoreline" style="font-size:52px">${score(ev)}</div>
+      </div>
+      <div class="card"><p class="label">By part</p>${k.parts.map((p) => `<div class="part"><span>${p}</span><span class="bar" aria-label="${ev.parts[p] || 0} of 5"><i style="width:${(ev.parts[p] || 0) * 20}%"></i></span></div>`).join("")}</div>
+      ${recordBlock(ev)}
+      ${ev.photos.length ? `<div class="card"><p class="label">Photos</p><div class="photos">${photoTiles(ev)}</div></div>` : ""}
+      ${ev.note ? `<div class="card"><p class="label">Your note</p><p style="margin:0;font-size:14px">${esc(ev.note)}</p></div>` : ""}`;
+  }
+
+  function pick() {
+    const q = S.query.toLowerCase();
+    const list = TONIGHT.filter((c) => !S.events.some((e) => e.id === c.id) && (c.title + " " + c.venue).toLowerCase().includes(q));
+    return `<div class="top"><h3>Log a night</h3></div>
+      <input class="search" id="q" type="search" placeholder="Search any artist, team, show or venue" value="${esc(S.query)}" aria-label="Search events">
+      <div class="month">Tonight near you · ${longDate(TODAY)}</div>
+      ${list.length ? list.map((c) => `<button type="button" class="cand" data-act="choose" data-id="${c.id}"><b><span class="chip">${KINDS[c.kind].label}</span>${esc(c.title)}</b><span>${esc(c.venue)}, ${esc(c.city)}</span></button>`).join("")
+        : `<p class="hint">Nothing left to log tonight. Reset the prototype below the phone to try again.</p>`}
+      <p class="hint">In the real app this list comes from the artists, teams and venues you follow, and the search covers past events too.</p>`;
+  }
+
+  function logScreen() {
+    const ev = S.draft, k = KINDS[ev.kind];
+    const allRated = k.parts.every((p) => ev.parts[p]);
+    return `<button type="button" class="back" data-act="tab" data-to="pick">‹ Back</button>
+      <div class="card"><span class="chip">${k.label}</span><div class="ev-title">${esc(ev.title)}</div><p class="ev-sub">${esc(ev.venue)}, ${esc(ev.city)} · Tonight</p></div>
+      ${recordBlock(ev)}
+      <div class="card"><p class="label">Photos</p><div class="photos">${photoTiles(ev)}<label class="add-photo">+ Add photos<input id="photo" type="file" accept="image/*" multiple></label></div></div>
+      <div class="card"><p class="label">Rate each part, 1 to 5</p>${k.parts.map((p) => `<div class="part"><span>${p}</span><span class="pips">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-act="rate" data-part="${esc(p)}" data-n="${n}" class="${(ev.parts[p] || 0) >= n ? "on" : ""}" aria-label="${esc(p)} ${n} of 5">${n}</button>`).join("")}</span></div>`).join("")}</div>
+      <div class="card"><p class="label">A few words</p><textarea id="note" placeholder="What made the night?">${esc(ev.note)}</textarea></div>
+      <button type="button" class="primary" data-act="to-band" ${allRated ? "" : "disabled"}>Next, rank it</button>
+      ${allRated ? "" : `<p class="hint" style="text-align:center">Rate every part to move on.</p>`}`;
+  }
+
+  function bandScreen() {
+    return `<button type="button" class="back" data-act="back-log">‹ Back</button>
+      <div class="top"><h3>Overall?</h3></div>
+      <p class="hint">Start with your gut. Then a few picks place ${esc(S.draft.title)} among your other ${KINDS[S.draft.kind].plural}.</p>
+      <div class="bands">${Object.entries(BANDS).map(([key, b]) => `<button type="button" data-act="band" data-band="${key}"><b><span class="dot ${key}"></span>${b.label}</b><span>${b.hint}</span></button>`).join("")}</div>`;
+  }
+
+  function rankScreen() {
+    const c = S.cmp, list = bandList(S.draft.kind, S.draft.band), mid = Math.floor((c.lo + c.hi) / 2), other = byId(list[mid]);
+    const most = Math.ceil(Math.log2(list.length + 1));
+    return `<div class="top"><h3>Which was better?</h3></div>
+      <p class="progress">Pick ${c.taps + 1} of at most ${most}</p>
+      <div class="vs">
+        <button type="button" class="pick" data-act="better" data-new="1"><span class="chip">Tonight</span><span class="ev-title">${esc(S.draft.title)}</span><span class="ev-sub">${esc(S.draft.venue)}</span></button>
+        <div class="or">OR</div>
+        <button type="button" class="pick" data-act="better" data-new="0"><span class="chip">${mon(other.date)} ${day(other.date)}, ${d(other.date).getFullYear()}</span><span class="ev-title">${esc(other.title)}</span><span class="ev-sub">${esc(other.venue)} · now ${score(other)}</span></button>
+      </div>
+      <button type="button" class="ghost" data-act="tie">Too close to call</button>`;
+  }
+
+  function placedScreen() {
+    const ev = byId(S.placed), k = KINDS[ev.kind];
+    return `<div class="landed">
+      <p class="label">${esc(ev.title)} lands</p>
+      <div class="big">${score(ev)}</div>
+      <p class="pos">${ordinal(position(ev))} of ${S.ranks[ev.kind].length} ${k.plural}</p>
+      <button type="button" class="primary" data-act="open" data-id="${ev.id}">See the entry</button>
+      <button type="button" class="ghost" data-act="tab" data-to="ranking">See your ranking</button></div>`;
+  }
+
+  function ranking() {
+    const ids = S.ranks[S.rankKind];
+    return `<div class="top"><h3>Rank</h3></div>
+      <div class="seg" role="group" aria-label="Kind of event">${Object.entries(KINDS).map(([key, k]) => `<button type="button" data-act="rk" data-kind="${key}" aria-pressed="${key === S.rankKind}">${k.label}</button>`).join("")}</div>
+      ${ids.map((id, i) => { const ev = byId(id); return `<button type="button" class="rank-row" data-act="open" data-id="${id}"><span class="n">${i + 1}</span><span style="min-width:0"><b>${esc(ev.title)}</b><span>${esc(ev.venue)} · ${mon(ev.date)} ${d(ev.date).getFullYear()}</span></span><span class="s">${score(ev)}</span></button>`; }).join("")}
+      <p class="hint">Each kind ranks on its own for now. Whether a game should rank against a concert is still open.</p>`;
+  }
+
+  function profile() {
+    const counts = Object.keys(KINDS).map((k) => [k, S.ranks[k].length]);
+    const venues = new Set(S.events.map((e) => e.venue)).size;
+    return `<div class="top"><h3>Profile</h3><small>Sample account</small></div>
+      <div class="stats"><div><b>${S.events.length}</b><span>nights</span></div><div><b>${venues}</b><span>venues</span></div><div><b>${S.events.filter((e) => e.date.startsWith("2026")).length}</b><span>in 2026</span></div></div>
+      <div class="card"><p class="label">Top of each list</p>${counts.filter(([, n]) => n).map(([k]) => { const ev = byId(S.ranks[k][0]); return `<button type="button" class="rank-row" data-act="open" data-id="${ev.id}"><span class="n" style="font-size:12px;font-family:var(--mono)">${KINDS[k].label.slice(0, 4).toUpperCase()}</span><span style="min-width:0"><b>${esc(ev.title)}</b><span>${esc(ev.venue)}</span></span><span class="s">${score(ev)}</span></button>`; }).join("")}</div>
+      <p class="hint">Lists, friends and year in review come later.</p>`;
+  }
+
+  function render() {
+    const screens = { diary, entry, pick, log: logScreen, band: bandScreen, rank: rankScreen, placed: placedScreen, ranking, profile };
+    view.innerHTML = screens[S.screen]();
+    renderTabs();
+  }
+
+  function place(localIdx) {
+    const ev = S.draft, arr = S.ranks[ev.kind];
+    const before = arr.filter((id) => BANDS[byId(id).band].order < BANDS[ev.band].order).length;
+    S.events.push(ev);
+    arr.splice(before + localIdx, 0, ev.id);
+    S.draft = null; S.cmp = null;
+    go("placed", { placed: ev.id });
+  }
+
+  view.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    const act = b.dataset.act;
+    if (act === "tab") return goTab(b.dataset.to);
+    if (act === "open") return go("entry", { entryId: b.dataset.id });
+    if (act === "spoil") { S.spoilerOpen[b.dataset.id] = true; return render(); }
+    if (act === "choose") {
+      const c = TONIGHT.find((t) => t.id === b.dataset.id);
+      return go("log", { draft: { ...JSON.parse(JSON.stringify(c)), parts: {}, note: "", photos: [], band: null } });
+    }
+    if (act === "rate") { S.draft.parts[b.dataset.part] = Number(b.dataset.n); const top = view.scrollTop; render(); view.scrollTop = top; return; }
+    if (act === "to-band") return go("band");
+    if (act === "back-log") return go("log");
+    if (act === "band") {
+      S.draft.band = b.dataset.band;
+      const n = bandList(S.draft.kind, S.draft.band).length;
+      if (n === 0) return place(0);
+      return go("rank", { cmp: { lo: 0, hi: n, taps: 0 } });
+    }
+    if (act === "better" || act === "tie") {
+      const c = S.cmp, mid = Math.floor((c.lo + c.hi) / 2);
+      if (act === "tie") return place(mid + 1);
+      if (b.dataset.new === "1") c.hi = mid; else c.lo = mid + 1;
+      c.taps++;
+      if (c.lo >= c.hi) return place(c.lo);
+      return go("rank");
+    }
+    if (act === "rk") { S.rankKind = b.dataset.kind; return render(); }
+  });
+  tabbar.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b) goTab(b.dataset.to); });
+  function goTab(to) { if (to === "pick") S.query = ""; go(to); }
+
+  view.addEventListener("input", (e) => {
+    if (e.target.id === "note" && S.draft) S.draft.note = e.target.value;
+    if (e.target.id === "q") { S.query = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById("q"); q.focus(); q.setSelectionRange(pos, pos); }
+  });
+  view.addEventListener("change", (e) => {
+    if (e.target.id !== "photo" || !S.draft) return;
+    for (const f of e.target.files) S.draft.photos.push(URL.createObjectURL(f));
+    const top = view.scrollTop; render(); view.scrollTop = top;
+  });
+  document.getElementById("reset").addEventListener("click", () => { fresh(); render(); });
+
+  render();
+})();
+</script>

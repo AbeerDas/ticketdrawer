@@ -24,9 +24,9 @@ An archive of every live event you have been to. Each one gets an entry with wha
 
 ## Three screens carry the product
 
-1. **Diary.** Everything you have been to.
+1. **Diary.** Everything you have been to, flipped between by date and by rank.
 2. **Log and rate.** The night's record, photos, a score per part.
-3. **Rank.** Either/or picks that place the event in your list.
+3. **Rank.** Either/or picks that place a new event in the diary's ranking.
 
 ## Where it sits
 
@@ -45,4 +45,4 @@ Tracking events before they happen is well covered. Keeping them after is not.
 
 ## Scope
 
-All live events from the start. Concerts, festivals, sports, comedy and theatre. Each needs its own record and its own parts to rate, covered in `product/categories.md`. That choice makes the catalogue the hardest part of the product, which is why `research/data-sources.md` comes first.
+Concerts, festivals, comedy and theatre to start. Sports comes later. Each needs its own record and its own parts to rate, covered in `product/categories.md`. That choice makes the catalogue the hardest part of the product, which is why `research/data-sources.md` comes first.

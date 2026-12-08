@@ -90,7 +90,7 @@ tr.us td { font-weight: 600; }
 .screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
 .status { display: flex; justify-content: space-between; padding: 12px 26px 4px; font-family: var(--mono); font-size: 12px; font-weight: 500; }
 .view { flex: 1; overflow-y: auto; padding: 6px 16px 20px; }
-.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); padding: 6px 6px 16px; }
+.tabbar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--surface); padding: 6px 6px 16px; }
 .tabbar button { background: none; border: 0; padding: 8px 0 2px; font-size: 11px; color: var(--muted); display: grid; justify-items: center; gap: 3px; }
 .tabbar button[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .tabbar svg { width: 22px; height: 22px; }
@@ -191,7 +191,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     <div class="eyebrow">Idea in progress · December 2026</div>
     <h1>Encore<span>.</span></h1>
     <p class="lede">A diary for every live event you have been to.</p>
-    <p class="lede-sub">Log the night's setlist, score or cast. Add your photos. Rate each part of it, then rank it against everything else you have seen. Letterboxd did this for films. Nothing does it for nights out yet.</p>
+    <p class="lede-sub">Log the night's setlist, lineup or cast. Add your photos. Rate each part of it, then rank it against everything else you have seen. Letterboxd did this for films. Nothing does it for nights out yet.</p>
   </header>
 
   <div class="phone-col">
@@ -210,16 +210,16 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   <main class="body">
     <section>
       <h2>After the show, it scatters</h2>
-      <p>Photos end up in the camera roll. The setlist is on a wiki. The score is in a sports app. What you thought of the night is gone by morning. A year later you can't say which show was better, or even when you went.</p>
+      <p>Photos end up in the camera roll. The setlist is on a wiki. What you thought of the night is gone by morning. A year later you can't say which show was better, or even when you went.</p>
     </section>
 
     <section>
       <h2>Three screens carry it</h2>
       <p>Try each one in the phone. Tap the plus to log tonight's show.</p>
       <div class="three">
-        <div><b>Diary</b><span>Every event you have been to, by date and venue.</span></div>
+        <div><b>Diary</b><span>Every event you have been to. Flip it from by date to by rank.</span></div>
         <div><b>Log and rate</b><span>The night's record, your photos, a score for each part.</span></div>
-        <div><b>Rank</b><span>A few either/or picks place it in your list.</span></div>
+        <div><b>Rank</b><span>A few either/or picks place a new night in your diary's ranking.</span></div>
       </div>
     </section>
 
@@ -235,15 +235,14 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     </section>
 
     <section>
-      <h2>Five kinds of night</h2>
-      <p>Encore covers every live event from the start. Each kind keeps a different record and rates different parts.</p>
+      <h2>Four kinds of night</h2>
+      <p>Encore starts with concerts, festivals, comedy and theatre. Sports comes later. Each kind keeps a different record and rates different parts.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Kind</th><th>The night's record</th><th>Parts to rate</th><th>Hard part</th></tr></thead>
           <tbody>
             <tr><td>Concert</td><td>Setlist, openers</td><td>Opener, setlist, performance, production, crowd</td><td>Every night differs</td></tr>
             <tr><td>Festival</td><td>Sets you saw, by day and stage</td><td>Lineup, best set, production, crowd, site</td><td>One entry or twenty</td></tr>
-            <tr><td>Game</td><td>Final score, what was at stake</td><td>Game, atmosphere, crowd, venue</td><td>Loyalty skews ratings</td></tr>
             <tr><td>Comedy</td><td>Tour, openers</td><td>Material, delivery, crowd, venue</td><td>Spoilers</td></tr>
             <tr><td>Theatre</td><td>Cast that night, understudies</td><td>Cast, staging, production, venue</td><td>Nights look alike</td></tr>
           </tbody>
@@ -291,7 +290,8 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     <section>
       <h2>Still open</h2>
       <ul class="open-list">
-        <li>Does a game rank against a concert, or does each kind keep its own list? The prototype keeps them apart.</li>
+        <li>Does a play rank against a concert, or does each kind keep its own list? The prototype keeps them apart.</li>
+        <li>When do sports come in? A game needs a final score and teams, and fans' loyalty skews ratings.</li>
         <li>Is a festival one entry, or one per set you saw?</li>
         <li>What happens with a local gig no catalogue knows about?</li>
         <li>How do comedy and theatre entries avoid spoiling the show?</li>
@@ -312,7 +312,6 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   const KINDS = {
     concert: { label: "Concert", plural: "concerts", parts: ["Opener", "Setlist", "Performance", "Production", "Crowd"] },
     festival: { label: "Festival", plural: "festivals", parts: ["Lineup", "Best set", "Production", "Crowd", "Site"] },
-    game: { label: "Game", plural: "games", parts: ["Game", "Atmosphere", "Crowd", "Venue"] },
     comedy: { label: "Comedy", plural: "comedy shows", parts: ["Material", "Delivery", "Crowd", "Venue"] },
     theatre: { label: "Theatre", plural: "plays", parts: ["Cast", "Staging", "Production", "Venue"] }
   };
@@ -330,9 +329,6 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       { id: "e2", kind: "concert", title: "Kite Parade", venue: "The Fillmore", city: "San Francisco", date: "2026-10-25", band: "loved", photos: ["g3"],
         parts: { Opener: 4, Setlist: 4, Performance: 5, Production: 3, Crowd: 4 }, note: "",
         record: { setlist: ["Ferris", "Low Orbit", "June", "Weathervane", "Tall Grass"], encore: ["Kite Song"] } },
-      { id: "e3", kind: "game", title: "Harbor City FC vs Northgate United", venue: "Riverside Stadium", city: "Harbor City", date: "2026-10-03", band: "loved", photos: ["g2"],
-        parts: { Game: 4, Atmosphere: 5, Crowd: 5, Venue: 3 }, note: "Winner in the 89th minute.",
-        record: { score: "Harbor City 2, Northgate 1", stakes: "League match. Clinched top spot with one game left." } },
       { id: "e4", kind: "theatre", title: "The Glass Orchard", venue: "Lyric Theatre", city: "New York", date: "2026-09-20", band: "fine", photos: [],
         parts: { Cast: 4, Staging: 3, Production: 3, Venue: 4 }, note: "",
         record: { cast: [["Iris", "Dana Whitlock", true], ["Thomas", "Rafael Ortiz", false], ["The Gardener", "Lena Bryce", false]] } },
@@ -354,19 +350,17 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     ];
   }
   function sampleRanks() {
-    return { concert: ["e1", "e2", "e7", "e8", "e9"], game: ["e3"], theatre: ["e4"], comedy: ["e5"], festival: ["e6"] };
+    return { concert: ["e1", "e2", "e7", "e8", "e9"], theatre: ["e4"], comedy: ["e5"], festival: ["e6"] };
   }
   const TONIGHT = [
     { id: "n1", kind: "concert", title: "Pale Harbour", venue: "Webster Hall", city: "New York", date: TODAY,
       record: { setlist: ["Undertow", "Glass Coast", "Signal Fire", "Ferry Lights", "Slow Weather", "Low Tide Hymn"], encore: ["Harbour Song"] } },
-    { id: "n2", kind: "game", title: "Harbor City FC vs Eastbridge", venue: "Riverside Stadium", city: "Harbor City", date: TODAY,
-      record: { score: "Harbor City 3, Eastbridge 3", stakes: "Cup quarter-final. Harbor City won 4 to 2 on penalties." } },
     { id: "n3", kind: "comedy", title: "Jules Moreno", venue: "The Basement Room", city: "New York", date: TODAY,
       record: { tour: "Overthinking It tour", openers: ["Priya Lal"], bits: ["The smart fridge", "Moving back in with mum", "The wedding toast"] } }
   ];
 
-  const LOGGERS = { e1: 214, e2: 96, e3: 3120, e4: 58, e5: 41, e6: 880, e7: 132, e8: 27, e9: 12, n1: 38, n2: 1460, n3: 9 };
-  const RECORD_NAME = { concert: "setlist", game: "final score", theatre: "cast", comedy: "set details", festival: "sets" };
+  const LOGGERS = { e1: 214, e2: 96, e4: 58, e5: 41, e6: 880, e7: 132, e8: 27, e9: 12, n1: 38, n3: 9 };
+  const RECORD_NAME = { concert: "setlist", theatre: "cast", comedy: "set details", festival: "sets" };
   function withPage(ev) {
     return { ...ev, loggers: LOGGERS[ev.id] || 1, history: [
       { who: "dlee", what: "Created the page", when: mon(ev.date) + " " + day(ev.date) },
@@ -374,12 +368,11 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     ] };
   }
   function emptyRecord(kind) {
-    return { concert: { setlist: [], encore: [] }, game: { score: "", stakes: "" }, theatre: { cast: [] }, comedy: { tour: "", openers: [], bits: [] }, festival: { sets: [] } }[kind];
+    return { concert: { setlist: [], encore: [] }, theatre: { cast: [] }, comedy: { tour: "", openers: [], bits: [] }, festival: { sets: [] } }[kind];
   }
   function recordEmpty(ev) {
     const r = ev.record;
     if (ev.kind === "concert") return !r.setlist.length;
-    if (ev.kind === "game") return !r.score;
     if (ev.kind === "theatre") return !r.cast.length;
     if (ev.kind === "comedy") return !r.tour && !r.bits.length;
     return !r.sets.length;
@@ -388,7 +381,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   let S;
   function fresh() {
     S = { screen: "diary", events: sampleEvents().map(withPage), ranks: sampleRanks(), entryId: null, entryTab: "log", draft: null, cmp: null, placed: null,
-      rankKind: "concert", spoilerOpen: {}, query: "", addForm: null, dupes: [] };
+      diarySort: "date", diaryKind: "all", spoilerOpen: {}, query: "", addForm: null, dupes: [] };
   }
   const view = document.getElementById("view");
   const tabbar = document.getElementById("tabbar");
@@ -411,14 +404,12 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
 
   const ICONS = {
     diary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
-    rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>',
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
   };
   function renderTabs() {
-    const cur = ["diary", "entry", "edit"].includes(S.screen) ? "diary" : ["ranking"].includes(S.screen) ? "ranking" : S.screen === "profile" ? "profile" : "log";
+    const cur = ["diary", "entry", "edit"].includes(S.screen) ? "diary" : S.screen === "profile" ? "profile" : "log";
     tabbar.innerHTML =
       `<button type="button" data-act="tab" data-to="diary" ${cur === "diary" ? 'aria-current="page"' : ""}>${ICONS.diary}Diary</button>` +
-      `<button type="button" data-act="tab" data-to="ranking" ${cur === "ranking" ? 'aria-current="page"' : ""}>${ICONS.rank}Rank</button>` +
       `<button type="button" class="plus" data-act="tab" data-to="pick" ${cur === "log" ? 'aria-current="page"' : ""}><span class="ic" aria-hidden="true">+</span>Log</button>` +
       `<button type="button" data-act="tab" data-to="profile" ${cur === "profile" ? 'aria-current="page"' : ""}>${ICONS.profile}Profile</button>`;
   }
@@ -431,9 +422,22 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   }
 
   function diary() {
-    const evs = [...S.events].sort((a, b) => b.date.localeCompare(a.date));
-    let html = `<div class="top"><h3>Diary</h3><small>${evs.length} nights</small></div>`, lastMonth = "";
-    for (const ev of evs) {
+    const kinds = S.diaryKind === "all" ? Object.keys(KINDS) : [S.diaryKind];
+    const evs = S.events.filter((e) => kinds.includes(e.kind));
+    let html = `<div class="top"><h3>Diary</h3><small>${evs.length} nights</small></div>
+      <div class="seg" role="group" aria-label="Order">${[["date", "By date"], ["rank", "By rank"]].map(([v, l]) => `<button type="button" data-act="sort" data-sort="${v}" aria-pressed="${S.diarySort === v}">${l}</button>`).join("")}</div>
+      <div class="seg" role="group" aria-label="Kind of event">${[["all", "All"], ...Object.entries(KINDS).map(([key, k]) => [key, k.label])].map(([v, l]) => `<button type="button" data-act="dkind" data-kind="${v}" aria-pressed="${S.diaryKind === v}">${l}</button>`).join("")}</div>`;
+    if (S.diarySort === "rank") {
+      for (const kind of kinds) {
+        const ids = S.ranks[kind];
+        if (!ids.length) continue;
+        if (kinds.length > 1) html += `<div class="month">${KINDS[kind].label}</div>`;
+        html += ids.map((id, i) => { const ev = byId(id); return `<button type="button" class="rank-row" data-act="open" data-id="${id}"><span class="n">${i + 1}</span><span style="min-width:0"><b>${esc(ev.title)}</b><span>${esc(ev.venue)} · ${mon(ev.date)} ${d(ev.date).getFullYear()}</span></span><span class="s">${score(ev)}</span></button>`; }).join("");
+      }
+      return html + `<p class="hint">Each kind ranks on its own. Whether a play should rank against a concert is still open.</p>`;
+    }
+    let lastMonth = "";
+    for (const ev of [...evs].sort((a, b) => b.date.localeCompare(a.date))) {
       const m = d(ev.date).toLocaleDateString("en-US", { month: "long", year: "numeric" });
       if (m !== lastMonth) { html += `<div class="month">${m}</div>`; lastMonth = m; }
       html += stub(ev);
@@ -448,9 +452,6 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     }
     if (ev.kind === "concert") {
       return `<div class="card"><p class="label">Setlist</p><ol class="setlist">${r.setlist.map((s) => `<li>${esc(s)}</li>`).join("")}${r.encore.length ? `<li class="enc">Encore</li>${r.encore.map((s) => `<li>${esc(s)}</li>`).join("")}` : ""}</ol></div>`;
-    }
-    if (ev.kind === "game") {
-      return `<div class="card"><p class="label">Final score</p><div class="scoreline">${esc(r.score)}</div><p class="ev-sub">${esc(r.stakes)}</p></div>`;
     }
     if (ev.kind === "theatre") {
       return `<div class="card"><p class="label">Cast that night</p><dl class="cast">${r.cast.map(([role, who, us]) => `<dt>${esc(role)}</dt><dd>${esc(who)}${us ? '<span class="us-tag">Understudy</span>' : ""}</dd>`).join("")}</dl></div>`;
@@ -496,7 +497,6 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     const field = (id, label, value, multi) => `<p class="label" style="margin-top:10px">${label}</p>${multi ? `<textarea id="${id}">${esc(value)}</textarea>` : `<input class="search" id="${id}" value="${esc(value)}">`}`;
     let fields = "";
     if (ev.kind === "concert") fields = field("f1", "Songs, one per line", r.setlist.join("\n"), true) + field("f2", "Encore, one per line", r.encore.join("\n"), true);
-    if (ev.kind === "game") fields = field("f1", "Final score", r.score) + field("f2", "What was at stake", r.stakes);
     if (ev.kind === "theatre") fields = field("f1", "Cast, one per line as Role, Actor. Add (understudy) after the name.", r.cast.map(([a, b, u]) => `${a}, ${b}${u ? " (understudy)" : ""}`).join("\n"), true);
     if (ev.kind === "comedy") fields = field("f1", "Tour name", r.tour) + field("f2", "Openers, separated by commas", r.openers.join(", ")) + field("f3", "Bits, one per line. Hidden behind a tap.", r.bits.join("\n"), true);
     if (ev.kind === "festival") fields = field("f1", "Sets you saw, one per line as Act, Stage", r.sets.map(([a, s]) => `${a}, ${s}`).join("\n"), true);
@@ -513,7 +513,6 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     const ev = byId(S.entryId), needReason = !(ev.createdByYou && ev.loggers <= 1), reason = val("reason");
     if (needReason && !reason) { document.getElementById("reason-err").hidden = false; return; }
     if (ev.kind === "concert") ev.record = { setlist: lines("f1"), encore: lines("f2") };
-    if (ev.kind === "game") ev.record = { score: val("f1"), stakes: val("f2") };
     if (ev.kind === "theatre") ev.record = { cast: lines("f1").map((l) => { const u = /\(understudy\)/i.test(l); const [role, ...who] = l.replace(/\(understudy\)/i, "").split(","); return [role.trim(), who.join(",").trim(), u]; }) };
     if (ev.kind === "comedy") ev.record = { tour: val("f1"), openers: val("f2").split(",").map((s) => s.trim()).filter(Boolean), bits: lines("f3") };
     if (ev.kind === "festival") ev.record = { sets: lines("f1").map((l) => { const [a, ...s] = l.split(","); return [a.trim(), s.join(",").trim() || "Stage unknown", false]; }) };
@@ -566,7 +565,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       <div class="card">
         <p class="label">What kind</p>
         <div class="seg" role="group" aria-label="Kind of event">${Object.entries(KINDS).map(([key, k]) => `<button type="button" data-act="kind" data-kind="${key}" aria-pressed="${f.kind === key}">${k.label}</button>`).join("")}</div>
-        ${input("title", f.kind === "game" ? "Teams" : f.kind === "theatre" ? "Show" : f.kind === "festival" ? "Festival" : "Who performed", f.kind === "game" ? "Home team vs Away team" : "Name")}
+        ${input("title", f.kind === "theatre" ? "Show" : f.kind === "festival" ? "Festival" : "Who performed", "Name")}
         ${input("venue", "Venue", "Venue name")}
         ${input("city", "City", "City")}
         ${input("date", "Date", "", "date")}
@@ -633,15 +632,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       <div class="big">${score(ev)}</div>
       <p class="pos">${ordinal(position(ev))} of ${S.ranks[ev.kind].length} ${k.plural}</p>
       <button type="button" class="primary" data-act="open" data-id="${ev.id}">See the entry</button>
-      <button type="button" class="ghost" data-act="tab" data-to="ranking">See your ranking</button></div>`;
-  }
-
-  function ranking() {
-    const ids = S.ranks[S.rankKind];
-    return `<div class="top"><h3>Rank</h3></div>
-      <div class="seg" role="group" aria-label="Kind of event">${Object.entries(KINDS).map(([key, k]) => `<button type="button" data-act="rk" data-kind="${key}" aria-pressed="${key === S.rankKind}">${k.label}</button>`).join("")}</div>
-      ${ids.map((id, i) => { const ev = byId(id); return `<button type="button" class="rank-row" data-act="open" data-id="${id}"><span class="n">${i + 1}</span><span style="min-width:0"><b>${esc(ev.title)}</b><span>${esc(ev.venue)} · ${mon(ev.date)} ${d(ev.date).getFullYear()}</span></span><span class="s">${score(ev)}</span></button>`; }).join("")}
-      <p class="hint">Each kind ranks on its own for now. Whether a game should rank against a concert is still open.</p>`;
+      <button type="button" class="ghost" data-act="see-rank" data-kind="${ev.kind}">See your ranking</button></div>`;
   }
 
   function profile() {
@@ -654,7 +645,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   }
 
   function render() {
-    const screens = { diary, entry, edit: editScreen, pick, add: addScreen, dupe: dupeScreen, log: logScreen, band: bandScreen, rank: rankScreen, placed: placedScreen, ranking, profile };
+    const screens = { diary, entry, edit: editScreen, pick, add: addScreen, dupe: dupeScreen, log: logScreen, band: bandScreen, rank: rankScreen, placed: placedScreen, profile };
     view.innerHTML = screens[S.screen]();
     renderTabs();
   }
@@ -712,7 +703,9 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       if (c.lo >= c.hi) return place(c.lo);
       return go("rank");
     }
-    if (act === "rk") { S.rankKind = b.dataset.kind; return render(); }
+    if (act === "sort") { S.diarySort = b.dataset.sort; return render(); }
+    if (act === "dkind") { S.diaryKind = b.dataset.kind; return render(); }
+    if (act === "see-rank") return go("diary", { diarySort: "rank", diaryKind: b.dataset.kind });
   });
   tabbar.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b) goTab(b.dataset.to); });
   function goTab(to) { if (to === "pick") S.query = ""; go(to); }

@@ -4,10 +4,10 @@ Phone screens first. Each screen lists what it shows, what a person does on it, 
 
 ## 1. Diary
 
-Every event you have been to, newest first.
+Every event you have been to. The same list is the ranking, so there is no separate rank tab.
 
-- **Shows.** Date, event name, venue, category icon, your overall score, a photo thumbnail.
-- **Does.** Filter by category, year, artist or team. Tap into an entry.
+- **Shows.** By date, grouped by month, with date, event name, venue, kind and your score. By rank, numbered best to worst within each kind.
+- **Does.** Switch between by date and by rank. Filter by kind, year or artist. Tap into an entry.
 - **Open.** Calendar view or list view first. Letterboxd's diary is a list grouped by month.
 
 ## 2. Log and rate
@@ -15,7 +15,7 @@ Every event you have been to, newest first.
 Opens from a search, a reminder after an event you followed, or the plus button.
 
 - **Shows.** The night's record pulled from the catalogue (setlist, final score, cast), a photo picker, one slider or star row per part.
-- **Does.** Confirm it is the right event, add photos, rate each part, write a few words, then go to Rank.
+- **Does.** Confirm it is the right event, add photos, rate each part, write a few words, then rank it.
 - **Open.** Stars, a slider or three faces per part. Whether every part is required.
 
 ## 3. Rank

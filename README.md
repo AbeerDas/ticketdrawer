@@ -1,6 +1,6 @@
 # Encore
 
-Letterboxd for live events. Log every show, game or play you have been to, with that night's record, your photos, ratings for each part of it, and a ranked list of all of them.
+Letterboxd for live events. Log every concert, festival, comedy show or play you have been to, with that night's record, your photos, ratings for each part of it, and a ranked list of all of them.
 
 This repo is the thinking space before the build. Nothing here is decided yet. The markdown files are meant to grow into the blueprint and context an agent or a person builds from later.
 
@@ -19,7 +19,7 @@ This repo is the thinking space before the build. Nothing here is decided yet. T
 | Area | State |
 | --- | --- |
 | Concept | First draft |
-| Decisions | Eight made, the rest open |
+| Decisions | Ten made, the rest open |
 | Research | Data sources and the catalogue flow done, competitors, stack and naming have questions only |
 | Prototypes | One clickable concept and phone prototype in `prototypes/v0-concept/` |
 

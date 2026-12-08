@@ -4,7 +4,7 @@
 
 | # | Decision | Why |
 | --- | --- | --- |
-| 1 | All live events, not concerts only | A diary of everything you went to is the fuller record. The cost is a bigger catalogue, tracked in research. |
+| 1 | All live events, not concerts only, with sports coming later (see 9) | A diary of everything you went to is the fuller record. The cost is a bigger catalogue, tracked in research. |
 | 2 | Phone first on iPhone and Android, web after | Logging happens at the venue or on the way home, on a phone. |
 | 3 | Web starts as a phone-shaped frame, laptop layout later | One design to prototype first. |
 | 4 | Free first | Every data source and service is judged on what its free tier allows before anything paid. |
@@ -12,6 +12,8 @@
 | 6 | Start as logging and social rating only, with no outside data | No free source allows a paid app to keep past events. Letterboxd only works because TMDB exists, and live events have nothing like it. |
 | 7 | The first person to log an event creates its shared page | Search first, four required facts, a same-night duplicate check, logged at once with no approval. Details in `research/catalogue.md`. |
 | 8 | The creator edits freely until someone else logs it, then edits need a reason and go in a public history | Cheapest moderation for a small team, as on TMDB and setlist.fm. |
+| 9 | Start with concerts, festivals, comedy and theatre. Sports comes later. | Games need teams and final scores, which nothing else needs. |
+| 10 | The diary and the ranking are one screen, switched between by date and by rank | One home for everything you logged, and one less tab. |
 
 ## Open
 

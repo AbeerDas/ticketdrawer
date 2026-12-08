@@ -39,7 +39,7 @@ Tracking events before they happen is well covered. Keeping them after is not.
 | Concert Archives | Logging shows you went to | Ratings and friends are thin |
 | Beli | Ranking restaurants head to head | Not for live events |
 | Instagram, TikTok | Posting "I was there" | Nothing permanent or comparable |
-| **Encore** | Diary, record, photos, ratings by part, ranking, lists | Not tickets, not discovery |
+| **TicketDrawer** | Diary, record, photos, ratings by part, ranking, lists | Not tickets, not discovery |
 
 `research/competitors.md` checks every row of this table.
 

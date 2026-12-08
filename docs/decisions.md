@@ -18,6 +18,7 @@
 | 12 | Supabase for accounts, the database and photo and video storage | Free to start, and rankings and duplicate checks are ordinary database questions. |
 | 13 | v1 is logging, the scrapbook, accounts, and photos and videos | Friends, sports and payments wait. See `rfc-v1.md`. |
 | 14 | The profile is one scrapbook page with one sticker from every night | Simple to build and easy to show off. More pages are a membership idea in `ideas.md`. |
+| 15 | The app is called TicketDrawer, after the drawer people keep old ticket stubs in | Encore was taken by four apps. The name fits keeping nights more than reviewing them. See `research/legal-and-naming.md`. |
 
 ## Open
 
@@ -54,10 +55,6 @@ The material is meant to be the same every night. A setlist for a comedy tour sp
 ### Does team loyalty break sports ratings?
 
 A fan of the losing side rates the night low. Maybe that is fine, since it is their diary. See `product/categories.md`.
-
-### Is "Encore" usable as a name?
-
-No. Four apps already use it. The shortlist leads with House Lights, then Last Bow and Stubjar. See `research/legal-and-naming.md`.
 
 ### What stack builds iPhone, Android and web from one codebase for free?
 

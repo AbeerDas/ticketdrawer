@@ -4,11 +4,11 @@ The full report with every source and its date is in `reports/Live event data so
 
 ## The short answer
 
-No source gives Encore a free record of past events that it can keep and use in a product that makes money. Encore's catalogue has to be built by its users on top of open IDs, the way setlist.fm and Concert Archives were built. Ticketing APIs only help with upcoming events.
+No source gives TicketDrawer a free record of past events that it can keep and use in a product that makes money. TicketDrawer's catalogue has to be built by its users on top of open IDs, the way setlist.fm and Concert Archives were built. Ticketing APIs only help with upcoming events.
 
 ## By category
 
-| Category | Best source | Free tier | Can Encore keep it and charge money? |
+| Category | Best source | Free tier | Can TicketDrawer keep it and charge money? |
 | --- | --- | --- | --- |
 | Concert setlists | setlist.fm | Free key, no published limit | No. Non-commercial only, short caching only, bans competing products. Needs a deal. |
 | Upcoming concerts and shows | Ticketmaster Discovery | 5,000 calls a day | No. Bans deriving revenue, caching "for reasonable periods" only. Affiliate programme is the way in. |

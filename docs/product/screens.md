@@ -44,7 +44,7 @@ Your record for others to see.
 
 - **Shows.** Artists, teams, comedians, productions, venues. Upcoming dates near you.
 - **Does.** Follow for alerts. Log a past event.
-- **Open.** How far into "before the show" Encore goes, given tracking is not the focus.
+- **Open.** How far into "before the show" TicketDrawer goes, given tracking is not the focus.
 
 ## 7. Friends feed
 

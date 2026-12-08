@@ -6,7 +6,7 @@ Notes behind this are in `research_notes/Catalogue UX/`. Researched on 7 Decembe
 
 Letterboxd never makes a film page itself. It copies TMDB, a free film database anyone can edit, once a day. A missing film is added on TMDB and shows up on Letterboxd within about 30 hours. TMDB files concerts and stand-up as "Video", and Letterboxd mostly skips those. Backloggd (games, from IGDB) and Serializd (TV, from TMDB) work the same way.
 
-Live events have no TMDB. So Encore's users build the catalogue, the way setlist.fm and Concert Archives did.
+Live events have no TMDB. So TicketDrawer's users build the catalogue, the way setlist.fm and Concert Archives did.
 
 ## How others handle a missing item
 
@@ -23,7 +23,7 @@ Live events have no TMDB. So Encore's users build the catalogue, the way setlist
 | Gigvault | Lands in your log at once while it's reviewed | |
 | BroadwayWorld My Shows | No way to add missing shows, a common complaint | |
 
-## The flow Encore copies
+## The flow TicketDrawer copies
 
 1. **Search first.** Adding sits at the bottom of the results, filled in with what was typed.
 2. **Four things make a page.** Kind of event, who performed, venue and city, date.
@@ -39,7 +39,7 @@ Ratings, notes, seats and rankings stay on each person's log. Only the facts of 
 
 Every app that lets people add events ended up with duplicates and fixed it years later. Concert Archives' request to remove them has had 113 votes since 2018. They come from the same causes everywhere.
 
-- Two shows on one night at one venue. Encore asks "two shows that night?" when adding.
+- Two shows on one night at one venue. TicketDrawer asks "two shows that night?" when adding.
 - A venue that changed its name.
 - An act billed under another name.
 - A festival logged once in one place and once per act in another.

@@ -10,6 +10,8 @@
 
 ## Findings
 
+- The working name was Encore. On 8 December 2026 it became TicketDrawer, see the section below.
+
 - An iPhone app called "Encore: Rate Live Music & Show Diary", made by Encore Live, Inc., is on the App Store (found 7 December 2026). Three more apps also use the name, "Encore Concerts", "Encore: Concert Diary" and enc0re (found 8 December 2026). The name needs to change.
 
 ## Other names
@@ -46,3 +48,15 @@ Brainstormed on 8 December 2026 once the scrapbook joined the idea. None of thes
 | Scrapbook and collecting | Keepsake, Gluestick, Pastebook, Ticket Tin, Shoebox, Ticket Drawer, Peel, Holo, Foil, Confetti, Stickyback, Memento |
 | Jars and books of nights | Nightjar, Showjar, Gigjar, Showfolio, Gigfolio, Nightfolio, Livebook |
 | Light and afterwards | Lights Up, Afterparty, Smoke and Lights, Strobe, Spotlight |
+
+## TicketDrawer
+
+Picked on 8 December 2026. A quick screen only, not legal clearance.
+
+| Check | Result |
+| --- | --- |
+| Apps | No app of this name found on a web search. TicketBoard, an iPhone app for keeping ticket stubs, is the nearest and a direct competitor. |
+| ticketdrawer.com | Registered by someone else |
+| ticketdrawer.app | Free |
+| getticketdrawer.com | Free |
+| Trademarks, Instagram, TikTok | Not checked yet |

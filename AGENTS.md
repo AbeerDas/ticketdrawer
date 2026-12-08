@@ -4,7 +4,7 @@ This file is for coding agents (Claude Code, Codex, Cursor) and people working i
 
 ## What this repo is
 
-The thinking space for Encore, a Letterboxd for live events, before the real build. It holds markdown docs, research and throwaway prototypes. See `README.md` for where things are and `docs/decisions.md` for what is settled.
+The thinking space for TicketDrawer, a Letterboxd for live events, before the real build. It holds markdown docs, research and throwaway prototypes. See `README.md` for where things are and `docs/decisions.md` for what is settled.
 
 - A decision moves from open to made in `docs/decisions.md` with one line on why.
 - Every claim in `research/` names its source and the date it was checked.

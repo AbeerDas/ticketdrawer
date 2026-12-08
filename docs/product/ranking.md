@@ -14,9 +14,9 @@ With 64 events already ranked, picking against the middle one each time halves t
 
 Maya has ranked 10 concerts. She logs a new one.
 
-1. Encore shows it beside her 5th best. She taps the new one.
-2. Encore shows it beside her 3rd best. She taps the old one.
-3. Encore shows it beside her 4th best. She taps the new one.
+1. TicketDrawer shows it beside her 5th best. She taps the new one.
+2. TicketDrawer shows it beside her 3rd best. She taps the old one.
+3. TicketDrawer shows it beside her 4th best. She taps the new one.
 
 It lands 4th of 11. Its score is worked out from that position.
 

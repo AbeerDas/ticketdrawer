@@ -53,7 +53,7 @@ A fan of the losing side rates the night low. Maybe that is fine, since it is th
 
 ### Is "Encore" usable as a name?
 
-An iPhone app called "Encore: Rate Live Music & Show Diary" by Encore Live, Inc. already exists. See `research/legal-and-naming.md`.
+No. Four apps already use it. The shortlist leads with House Lights, then Last Bow and Stubjar. See `research/legal-and-naming.md`.
 
 ### What stack builds iPhone, Android and web from one codebase for free?
 

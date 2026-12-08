@@ -1,0 +1,17 @@
+# Free stack
+
+## Questions
+
+- Which framework builds iPhone, Android and web from one codebase, and how close the web version gets to a native feel.
+- What it costs to put an app on the App Store and Play Store, and to test on a real phone before that.
+- Which hosted database and sign-in service is free at a few hundred users.
+- Where photos live and what storing them costs per user.
+- How push alerts work for "this artist is playing near you", and what that costs.
+
+## Starting point
+
+Expo (React Native) builds all three from one codebase and runs on a phone through its Go app with no store account. That fits phone first, web after. To be checked against Flutter and a plain web app.
+
+## Findings
+
+Nothing yet.

@@ -4,6 +4,7 @@ One file per topic. Each starts with the questions, then findings as they come i
 
 | File | Answers | Why it matters first |
 | --- | --- | --- |
+| `catalogue.md` | How Letterboxd and others get their catalogue, and the add-an-event flow Encore copies | Encore starts with no outside data |
 | `data-sources.md` | Where every category's record comes from, and what is free | All live events lives or dies on the catalogue |
 | `competitors.md` | What already exists, what people love and hate about it | Says where Encore is different |
 | `free-stack.md` | How to build iPhone, Android and web for free | Decides how prototypes get built |

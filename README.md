@@ -19,8 +19,8 @@ This repo is the thinking space before the build. Nothing here is decided yet. T
 | Area | State |
 | --- | --- |
 | Concept | First draft |
-| Decisions | Five made, the rest open |
-| Research | Data sources done, the other three topics have questions only |
+| Decisions | Eight made, the rest open |
+| Research | Data sources and the catalogue flow done, competitors, stack and naming have questions only |
 | Prototypes | One clickable concept and phone prototype in `prototypes/v0-concept/` |
 
 ## How the product is meant to ship

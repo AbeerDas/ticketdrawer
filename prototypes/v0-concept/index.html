@@ -252,6 +252,25 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     </section>
 
     <section>
+      <h2>The people logging build the catalogue</h2>
+      <p>Letterboxd never makes a film page. It copies a free film database called TMDB once a day, and anyone can add a missing film there. Live events have no TMDB, and the paid sources don't allow an app like this to keep their data. So every event in Encore starts as a page made by the first person who logs it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>What happens</th><th>Copied from</th></tr></thead>
+          <tbody>
+            <tr><td>Search first</td><td>Adding a missing event sits at the bottom of the search results, already filled in with what you typed</td><td>Untappd, setlist.fm</td></tr>
+            <tr><td>Four things</td><td>Kind, who performed, venue and city, date. Everything else can come later.</td><td>Concert Archives</td></tr>
+            <tr><td>Is it one of these?</td><td>Events at the same venue or with the same name that night show before a new page is made</td><td>Concert Archives, Ground Hoppers</td></tr>
+            <tr><td>Logged at once</td><td>The new event lands in your diary straight away. Nothing waits for approval.</td><td>Gigvault, TMDB</td></tr>
+            <tr><td>Yours until shared</td><td>The creator can change anything until someone else logs it. After that every edit needs a reason and shows in the page's history.</td><td>Ground Hoppers, setlist.fm</td></tr>
+            <tr><td>Cleans itself up</td><td>A page nobody else logs disappears when its creator removes it</td><td>Concert Archives</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Your ratings, notes and ranking stay on your own log. Only the facts of the night are shared. Try it in the phone by searching for a show that isn't there.</p>
+    </section>
+
+    <section>
       <h2>Where it sits</h2>
       <p>Tracking events before they happen is well covered. Keeping them after is not.</p>
       <div class="table-wrap">
@@ -274,10 +293,10 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       <ul class="open-list">
         <li>Does a game rank against a concert, or does each kind keep its own list? The prototype keeps them apart.</li>
         <li>Is a festival one entry, or one per set you saw?</li>
-        <li>Who fills in the night's record? No free source covers past events with terms a paid app can use, so the likely answer is the people logging, the way setlist.fm was built.</li>
         <li>What happens with a local gig no catalogue knows about?</li>
         <li>How do comedy and theatre entries avoid spoiling the show?</li>
-        <li>Is the name Encore free to use?</li>
+        <li>Is the name free? An iPhone app called "Encore: Rate Live Music &amp; Show Diary" already exists.</li>
+        <li>How do duplicates get merged once two people make the same page? Every app that lets people add events has hit this.</li>
       </ul>
     </section>
 
@@ -346,12 +365,31 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
       record: { tour: "Overthinking It tour", openers: ["Priya Lal"], bits: ["The smart fridge", "Moving back in with mum", "The wedding toast"] } }
   ];
 
+  const LOGGERS = { e1: 214, e2: 96, e3: 3120, e4: 58, e5: 41, e6: 880, e7: 132, e8: 27, e9: 12, n1: 38, n2: 1460, n3: 9 };
+  const RECORD_NAME = { concert: "setlist", game: "final score", theatre: "cast", comedy: "set details", festival: "sets" };
+  function withPage(ev) {
+    return { ...ev, loggers: LOGGERS[ev.id] || 1, history: [
+      { who: "dlee", what: "Created the page", when: mon(ev.date) + " " + day(ev.date) },
+      { who: "nightowl", what: "Added the " + RECORD_NAME[ev.kind], when: mon(ev.date) + " " + day(ev.date) }
+    ] };
+  }
+  function emptyRecord(kind) {
+    return { concert: { setlist: [], encore: [] }, game: { score: "", stakes: "" }, theatre: { cast: [] }, comedy: { tour: "", openers: [], bits: [] }, festival: { sets: [] } }[kind];
+  }
+  function recordEmpty(ev) {
+    const r = ev.record;
+    if (ev.kind === "concert") return !r.setlist.length;
+    if (ev.kind === "game") return !r.score;
+    if (ev.kind === "theatre") return !r.cast.length;
+    if (ev.kind === "comedy") return !r.tour && !r.bits.length;
+    return !r.sets.length;
+  }
+
   let S;
   function fresh() {
-    S = { screen: "diary", events: sampleEvents(), ranks: sampleRanks(), entryId: null, draft: null, cmp: null, placed: null, rankKind: "concert", spoilerOpen: {}, query: "" };
+    S = { screen: "diary", events: sampleEvents().map(withPage), ranks: sampleRanks(), entryId: null, entryTab: "log", draft: null, cmp: null, placed: null,
+      rankKind: "concert", spoilerOpen: {}, query: "", addForm: null, dupes: [] };
   }
-  fresh();
-
   const view = document.getElementById("view");
   const tabbar = document.getElementById("tabbar");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -377,7 +415,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
   };
   function renderTabs() {
-    const cur = ["diary", "entry"].includes(S.screen) ? "diary" : ["ranking"].includes(S.screen) ? "ranking" : S.screen === "profile" ? "profile" : "log";
+    const cur = ["diary", "entry", "edit"].includes(S.screen) ? "diary" : ["ranking"].includes(S.screen) ? "ranking" : S.screen === "profile" ? "profile" : "log";
     tabbar.innerHTML =
       `<button type="button" data-act="tab" data-to="diary" ${cur === "diary" ? 'aria-current="page"' : ""}>${ICONS.diary}Diary</button>` +
       `<button type="button" data-act="tab" data-to="ranking" ${cur === "ranking" ? 'aria-current="page"' : ""}>${ICONS.rank}Rank</button>` +
@@ -405,6 +443,9 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
 
   function recordBlock(ev) {
     const r = ev.record;
+    if (recordEmpty(ev)) {
+      return `<div class="card"><p class="label">${RECORD_NAME[ev.kind]}</p><p class="hint" style="margin:0">No ${RECORD_NAME[ev.kind]} yet. Anyone who was there can add it on the event page.</p></div>`;
+    }
     if (ev.kind === "concert") {
       return `<div class="card"><p class="label">Setlist</p><ol class="setlist">${r.setlist.map((s) => `<li>${esc(s)}</li>`).join("")}${r.encore.length ? `<li class="enc">Encore</li>${r.encore.map((s) => `<li>${esc(s)}</li>`).join("")}` : ""}</ol></div>`;
     }
@@ -427,9 +468,64 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     return ev.photos.map((p) => p.startsWith("g") ? `<div class="ph ${p}" role="img" aria-label="Sample photo"></div>` : `<div class="ph" style="background-image:url('${p}')" role="img" aria-label="Your photo"></div>`).join("");
   }
 
+  function entryTabs() {
+    return `<div class="seg" role="group" aria-label="Entry view"><button type="button" data-act="etab" data-tab="log" aria-pressed="${S.entryTab === "log"}">Your log</button><button type="button" data-act="etab" data-tab="page" aria-pressed="${S.entryTab === "page"}">Event page</button></div>`;
+  }
+
+  function eventPage(ev) {
+    const k = KINDS[ev.kind], mine = ev.createdByYou && ev.loggers <= 1;
+    const cover = ev.photos[0];
+    const coverHtml = cover ? (cover.startsWith("g") ? `<div class="ph ${cover}" style="aspect-ratio:16/9;border-radius:10px;margin-bottom:10px"></div>` : `<div class="ph" style="aspect-ratio:16/9;border-radius:10px;margin-bottom:10px;background-image:url('${cover}')"></div>`)
+      : `<div class="add-photo" style="aspect-ratio:16/9;margin-bottom:10px;cursor:default">No cover photo yet. The first photo someone shares becomes it.</div>`;
+    return `<button type="button" class="back" data-act="tab" data-to="diary">‹ Diary</button>
+      ${entryTabs()}
+      <div class="card">${coverHtml}
+        <span class="chip">${k.label}</span><span class="chip">Shared page</span>
+        <div class="ev-title">${esc(ev.title)}</div>
+        <p class="ev-sub">${esc(ev.venue)}, ${esc(ev.city)}<br>${longDate(ev.date)}${ev.showLabel ? " · " + esc(ev.showLabel) : ""}</p>
+        <p class="hint" style="margin:8px 0 0">Logged by ${ev.loggers.toLocaleString("en-US")} ${ev.loggers === 1 ? "person" : "people"}</p>
+      </div>
+      ${recordBlock(ev)}
+      <button type="button" class="ghost" style="margin:-4px 0 12px" data-act="edit">Edit the ${RECORD_NAME[ev.kind]}</button>
+      <p class="hint">${mine ? "You made this page. You can change anything until someone else logs it." : "Anyone who logged this can edit it. Each edit needs a short reason and shows in the history."}</p>
+      <div class="card"><p class="label">History</p>${[...ev.history].reverse().map((h) => `<div class="part"><span>${esc(h.what)}<br><span class="hint" style="margin:0">${esc(h.who)}</span></span><span class="hint" style="margin:0">${esc(h.when)}</span></div>`).join("")}</div>`;
+  }
+
+  function editScreen() {
+    const ev = byId(S.entryId), r = ev.record, needReason = !(ev.createdByYou && ev.loggers <= 1);
+    const field = (id, label, value, multi) => `<p class="label" style="margin-top:10px">${label}</p>${multi ? `<textarea id="${id}">${esc(value)}</textarea>` : `<input class="search" id="${id}" value="${esc(value)}">`}`;
+    let fields = "";
+    if (ev.kind === "concert") fields = field("f1", "Songs, one per line", r.setlist.join("\n"), true) + field("f2", "Encore, one per line", r.encore.join("\n"), true);
+    if (ev.kind === "game") fields = field("f1", "Final score", r.score) + field("f2", "What was at stake", r.stakes);
+    if (ev.kind === "theatre") fields = field("f1", "Cast, one per line as Role, Actor. Add (understudy) after the name.", r.cast.map(([a, b, u]) => `${a}, ${b}${u ? " (understudy)" : ""}`).join("\n"), true);
+    if (ev.kind === "comedy") fields = field("f1", "Tour name", r.tour) + field("f2", "Openers, separated by commas", r.openers.join(", ")) + field("f3", "Bits, one per line. Hidden behind a tap.", r.bits.join("\n"), true);
+    if (ev.kind === "festival") fields = field("f1", "Sets you saw, one per line as Act, Stage", r.sets.map(([a, s]) => `${a}, ${s}`).join("\n"), true);
+    return `<button type="button" class="back" data-act="back-entry">‹ Cancel</button>
+      <div class="top"><h3>Edit</h3><small>${esc(ev.title)}</small></div>
+      <div class="card">${fields}</div>
+      ${needReason ? `<div class="card"><p class="label">Why the change?</p><input class="search" id="reason" placeholder="For example, I was there, or from the ticket"><p class="hint" id="reason-err" hidden style="color:var(--meh);margin:4px 0 0">Add a short reason so others can trust the edit.</p></div>` : ""}
+      <button type="button" class="primary" data-act="save-edit">Save to the page</button>`;
+  }
+
+  function lines(id) { const el = document.getElementById(id); return el ? el.value.split("\n").map((s) => s.trim()).filter(Boolean) : []; }
+  function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function saveEdit() {
+    const ev = byId(S.entryId), needReason = !(ev.createdByYou && ev.loggers <= 1), reason = val("reason");
+    if (needReason && !reason) { document.getElementById("reason-err").hidden = false; return; }
+    if (ev.kind === "concert") ev.record = { setlist: lines("f1"), encore: lines("f2") };
+    if (ev.kind === "game") ev.record = { score: val("f1"), stakes: val("f2") };
+    if (ev.kind === "theatre") ev.record = { cast: lines("f1").map((l) => { const u = /\(understudy\)/i.test(l); const [role, ...who] = l.replace(/\(understudy\)/i, "").split(","); return [role.trim(), who.join(",").trim(), u]; }) };
+    if (ev.kind === "comedy") ev.record = { tour: val("f1"), openers: val("f2").split(",").map((s) => s.trim()).filter(Boolean), bits: lines("f3") };
+    if (ev.kind === "festival") ev.record = { sets: lines("f1").map((l) => { const [a, ...s] = l.split(","); return [a.trim(), s.join(",").trim() || "Stage unknown", false]; }) };
+    ev.history.push({ who: "you", what: reason || "Edited the " + RECORD_NAME[ev.kind], when: "Just now" });
+    go("entry", { entryTab: "page" });
+  }
+
   function entry() {
     const ev = byId(S.entryId), k = KINDS[ev.kind];
+    if (S.entryTab === "page") return eventPage(ev);
     return `<button type="button" class="back" data-act="tab" data-to="diary">‹ Diary</button>
+      ${entryTabs()}
       <div class="card">
         <span class="chip">${k.label}</span>
         <div class="ev-title">${esc(ev.title)}</div>
@@ -446,14 +542,55 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   }
 
   function pick() {
-    const q = S.query.toLowerCase();
+    const q = S.query.trim().toLowerCase();
     const list = TONIGHT.filter((c) => !S.events.some((e) => e.id === c.id) && (c.title + " " + c.venue).toLowerCase().includes(q));
+    const mine = q ? S.events.filter((e) => (e.title + " " + e.venue).toLowerCase().includes(q)) : [];
+    const cand = (c) => `<button type="button" class="cand" data-act="choose" data-id="${c.id}"><b><span class="chip">${KINDS[c.kind].label}</span>${esc(c.title)}</b><span>${esc(c.venue)}, ${esc(c.city)} · ${(LOGGERS[c.id] || 1).toLocaleString("en-US")} logged</span></button>`;
     return `<div class="top"><h3>Log a night</h3></div>
       <input class="search" id="q" type="search" placeholder="Search any artist, team, show or venue" value="${esc(S.query)}" aria-label="Search events">
-      <div class="month">Tonight near you · ${longDate(TODAY)}</div>
-      ${list.length ? list.map((c) => `<button type="button" class="cand" data-act="choose" data-id="${c.id}"><b><span class="chip">${KINDS[c.kind].label}</span>${esc(c.title)}</b><span>${esc(c.venue)}, ${esc(c.city)}</span></button>`).join("")
-        : `<p class="hint">Nothing left to log tonight. Reset the prototype below the phone to try again.</p>`}
-      <p class="hint">In the real app this list comes from the artists, teams and venues you follow, and the search covers past events too.</p>`;
+      <div class="month">${q ? "Matching events" : "Tonight near you · " + longDate(TODAY)}</div>
+      ${list.map(cand).join("")}
+      ${mine.map((e) => `<button type="button" class="cand" data-act="open" data-id="${e.id}"><b><span class="chip">${KINDS[e.kind].label}</span>${esc(e.title)}</b><span>${esc(e.venue)} · ${mon(e.date)} ${day(e.date)}, ${d(e.date).getFullYear()} · In your diary</span></button>`).join("")}
+      ${!list.length && !mine.length ? `<p class="hint">${q ? "Nobody has logged that yet." : "Nothing left to log tonight."}</p>` : ""}
+      <button type="button" class="ghost" data-act="add">+ ${q ? `Add “${esc(S.query.trim())}” as a new event` : "Add an event that isn't here"}</button>
+      <p class="hint">Search for any show that isn't listed, like your friend's band or a school play, to see how a new event page gets made.</p>`;
+  }
+
+  function addScreen() {
+    const f = S.addForm;
+    const input = (id, label, ph, type) => `<p class="label" style="margin-top:10px">${label}</p><input class="search" data-field="${id}" type="${type || "text"}" placeholder="${ph}" value="${esc(f[id])}">`;
+    const ready = f.title.trim() && f.venue.trim() && f.city.trim() && f.date;
+    return `<button type="button" class="back" data-act="tab" data-to="pick">‹ Back</button>
+      <div class="top"><h3>New event</h3></div>
+      <p class="hint">Four things make a page. Anyone who was there can add the rest later.</p>
+      <div class="card">
+        <p class="label">What kind</p>
+        <div class="seg" role="group" aria-label="Kind of event">${Object.entries(KINDS).map(([key, k]) => `<button type="button" data-act="kind" data-kind="${key}" aria-pressed="${f.kind === key}">${k.label}</button>`).join("")}</div>
+        ${input("title", f.kind === "game" ? "Teams" : f.kind === "theatre" ? "Show" : f.kind === "festival" ? "Festival" : "Who performed", f.kind === "game" ? "Home team vs Away team" : "Name")}
+        ${input("venue", "Venue", "Venue name")}
+        ${input("city", "City", "City")}
+        ${input("date", "Date", "", "date")}
+        <p class="label" style="margin-top:10px">Two shows that night?</p>
+        <div class="seg" role="group" aria-label="Show time">${["", "Early show", "Late show"].map((l) => `<button type="button" data-act="slot" data-slot="${l}" aria-pressed="${f.showLabel === l}">${l || "Just one"}</button>`).join("")}</div>
+      </div>
+      <button type="button" class="primary" data-act="check" ${ready ? "" : "disabled"}>Create the page and log it</button>
+      <p class="hint" style="text-align:center">It goes in your diary straight away.</p>`;
+  }
+
+  function dupeScreen() {
+    return `<button type="button" class="back" data-act="back-add">‹ Back</button>
+      <div class="top"><h3>Is it one of these?</h3></div>
+      <p class="hint">These are on the same night. Logging an existing page keeps everyone's photos and ratings together.</p>
+      ${S.dupes.map((c) => `<button type="button" class="cand" data-act="${S.events.some((e) => e.id === c.id) ? "open" : "choose"}" data-id="${c.id}"><b><span class="chip">${KINDS[c.kind].label}</span>${esc(c.title)}</b><span>${esc(c.venue)}, ${esc(c.city)} · ${(LOGGERS[c.id] || 1).toLocaleString("en-US")} logged</span></button>`).join("")}
+      <button type="button" class="ghost" data-act="create">No, make a new page</button>`;
+  }
+
+  function createFromForm() {
+    const f = S.addForm;
+    const ev = { id: "u" + Date.now(), kind: f.kind, title: f.title.trim(), venue: f.venue.trim(), city: f.city.trim(), date: f.date, showLabel: f.showLabel,
+      record: emptyRecord(f.kind), parts: {}, note: "", photos: [], band: null, loggers: 0, createdByYou: true,
+      history: [{ who: "you", what: "Created the page", when: "Just now" }] };
+    go("log", { draft: ev });
   }
 
   function logScreen() {
@@ -517,7 +654,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   }
 
   function render() {
-    const screens = { diary, entry, pick, log: logScreen, band: bandScreen, rank: rankScreen, placed: placedScreen, ranking, profile };
+    const screens = { diary, entry, edit: editScreen, pick, add: addScreen, dupe: dupeScreen, log: logScreen, band: bandScreen, rank: rankScreen, placed: placedScreen, ranking, profile };
     view.innerHTML = screens[S.screen]();
     renderTabs();
   }
@@ -525,6 +662,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   function place(localIdx) {
     const ev = S.draft, arr = S.ranks[ev.kind];
     const before = arr.filter((id) => BANDS[byId(id).band].order < BANDS[ev.band].order).length;
+    ev.loggers += 1;
     S.events.push(ev);
     arr.splice(before + localIdx, 0, ev.id);
     S.draft = null; S.cmp = null;
@@ -536,11 +674,26 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
     if (!b || b.disabled) return;
     const act = b.dataset.act;
     if (act === "tab") return goTab(b.dataset.to);
-    if (act === "open") return go("entry", { entryId: b.dataset.id });
+    if (act === "open") return go("entry", { entryId: b.dataset.id, entryTab: "log" });
+    if (act === "etab") return go("entry", { entryTab: b.dataset.tab });
+    if (act === "edit") return go("edit");
+    if (act === "back-entry") return go("entry");
+    if (act === "save-edit") return saveEdit();
     if (act === "spoil") { S.spoilerOpen[b.dataset.id] = true; return render(); }
     if (act === "choose") {
       const c = TONIGHT.find((t) => t.id === b.dataset.id);
-      return go("log", { draft: { ...JSON.parse(JSON.stringify(c)), parts: {}, note: "", photos: [], band: null } });
+      return go("log", { draft: { ...withPage(JSON.parse(JSON.stringify(c))), parts: {}, note: "", photos: [], band: null } });
+    }
+    if (act === "add") return go("add", { addForm: { kind: "concert", title: S.query.trim(), venue: "", city: "", date: TODAY, showLabel: "" } });
+    if (act === "back-add") return go("add");
+    if (act === "kind") { S.addForm.kind = b.dataset.kind; return render(); }
+    if (act === "slot") { S.addForm.showLabel = b.dataset.slot; return render(); }
+    if (act === "create") return createFromForm();
+    if (act === "check") {
+      const f = S.addForm, t = f.title.trim().toLowerCase(), v = f.venue.trim().toLowerCase();
+      const pool = [...TONIGHT.filter((c) => !S.events.some((e) => e.id === c.id)), ...S.events];
+      S.dupes = pool.filter((c) => c.date === f.date && (c.venue.toLowerCase() === v || c.title.toLowerCase().includes(t) || t.includes(c.title.toLowerCase())));
+      return S.dupes.length ? go("dupe") : createFromForm();
     }
     if (act === "rate") { S.draft.parts[b.dataset.part] = Number(b.dataset.n); const top = view.scrollTop; render(); view.scrollTop = top; return; }
     if (act === "to-band") return go("band");
@@ -566,6 +719,11 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
 
   view.addEventListener("input", (e) => {
     if (e.target.id === "note" && S.draft) S.draft.note = e.target.value;
+    if (e.target.dataset.field && S.addForm) {
+      const f = S.addForm;
+      f[e.target.dataset.field] = e.target.value;
+      view.querySelector('[data-act="check"]').disabled = !(f.title.trim() && f.venue.trim() && f.city.trim() && f.date);
+    }
     if (e.target.id === "q") { S.query = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById("q"); q.focus(); q.setSelectionRange(pos, pos); }
   });
   view.addEventListener("change", (e) => {
@@ -575,6 +733,7 @@ textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-
   });
   document.getElementById("reset").addEventListener("click", () => { fresh(); render(); });
 
+  fresh();
   render();
 })();
 </script>

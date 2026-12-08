@@ -9,6 +9,9 @@
 | 3 | Web starts as a phone-shaped frame, laptop layout later | One design to prototype first. |
 | 4 | Free first | Every data source and service is judged on what its free tier allows before anything paid. |
 | 5 | Public repo | The thinking is shareable. No private data or keys go in it. |
+| 6 | Start as logging and social rating only, with no outside data | No free source allows a paid app to keep past events. Letterboxd only works because TMDB exists, and live events have nothing like it. |
+| 7 | The first person to log an event creates its shared page | Search first, four required facts, a same-night duplicate check, logged at once with no approval. Details in `research/catalogue.md`. |
+| 8 | The creator edits freely until someone else logs it, then edits need a reason and go in a public history | Cheapest moderation for a small team, as on TMDB and setlist.fm. |
 
 ## Open
 
@@ -22,13 +25,17 @@ One event, one entry is clear for a concert. A festival has twenty sets over thr
 
 One combined ranking is simple and makes for strong arguments. Separate rankings per category are fairer. A middle path is one ranking per category plus an "all time" list the person builds by hand. Decides the ranking screen. See `product/ranking.md`.
 
-### Is the catalogue built by users?
+### When do outside sources come in?
 
-Research says it has to be. No free source covers past events with terms that allow a paid product, and theatre casts and comedy openers have no source at all. The proposal is open IDs from Wikidata, MusicBrainz and Foursquare as the skeleton, upcoming events looked up live from Ticketmaster, and everything else added by the person logging, with a source and a public edit history like setlist.fm. Open until the four cheap checks in `research/data-sources.md` are done.
+Open IDs from Wikidata, MusicBrainz and Foursquare could later suggest performers and venues while typing, and Ticketmaster could fill tonight's list. None are needed to start. See `research/data-sources.md`.
 
-### How are hand-added events kept from duplicating?
+### How do duplicates get merged once they exist?
 
-If two people add the same local gig, they should land on one event. Decides moderation and the data model.
+The same-night check stops most. Renamed venues, acts billed under another name and festivals logged per act still slip through. Every app that lets people add events has hit this. Options are a report button with a person merging, or a merge anyone who logged both can confirm.
+
+### What to seed by hand first?
+
+One small corner, like one city's comedy or one venue's history, so the first people find their shows already there.
 
 ### Is a setlist.fm deal worth chasing?
 
@@ -44,7 +51,7 @@ A fan of the losing side rates the night low. Maybe that is fine, since it is th
 
 ### Is "Encore" usable as a name?
 
-Other apps and companies use it. See `research/legal-and-naming.md`.
+An iPhone app called "Encore: Rate Live Music & Show Diary" by Encore Live, Inc. already exists. See `research/legal-and-naming.md`.
 
 ### What stack builds iPhone, Android and web from one codebase for free?
 

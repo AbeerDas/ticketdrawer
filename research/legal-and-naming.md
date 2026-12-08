@@ -10,4 +10,4 @@
 
 ## Findings
 
-Nothing yet.
+- An iPhone app called "Encore: Rate Live Music & Show Diary", made by Encore Live, Inc., is on the App Store (found 7 December 2026). It is close enough to this idea that the name likely needs to change.

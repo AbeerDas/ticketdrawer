@@ -33,3 +33,16 @@ Nearly every good real word already has its .com registered. The practical path 
 Dropped because of existing apps were Curtain Call, Stage Door, Stubs, Front Row and Marquee. Standing O and Ovation clash with the Ovation TV network. Setlist, Soundcheck and Gigbook only fit concerts.
 
 No app was found that covers concerts and theatre together, and only enc0re ranks shows, for concerts only.
+
+## Long list, not yet checked
+
+Brainstormed on 8 December 2026 once the scrapbook joined the idea. None of these has been checked for clashing apps, trademarks or domains. Pick a few and they get the same screen as the shortlist.
+
+| Theme | Names |
+| --- | --- |
+| Things from the night itself | Handstamp, Wristband, Lanyard, Laminate, Will Call, Coat Check, Re-entry, Lighters Up, Phones Up, Ringing Ears, Barricade, Merch Table, Last Call, Nightcap |
+| Theatre and backstage words | Green Room, Stagehand, Followspot, Cue, Callback, Front of House, Stage Left, Set Piece, Holdover, Box Office |
+| The shout for one more song | Bis, Otra, Once More, One More Song, Ancora |
+| Scrapbook and collecting | Keepsake, Gluestick, Pastebook, Ticket Tin, Shoebox, Ticket Drawer, Peel, Holo, Foil, Confetti, Stickyback, Memento |
+| Jars and books of nights | Nightjar, Showjar, Gigjar, Showfolio, Gigfolio, Nightfolio, Livebook |
+| Light and afterwards | Lights Up, Afterparty, Smoke and Lights, Strobe, Spotlight |

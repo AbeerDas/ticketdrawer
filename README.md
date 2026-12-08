@@ -1,6 +1,6 @@
 # Encore
 
-Letterboxd for live events. Log every concert, festival, comedy show or play you have been to, with that night's record, your photos, ratings for each part of it, and a ranked list of all of them.
+Letterboxd for live events. Log every concert, festival, comedy show or play you have been to, with that night's record, your photos and videos, ratings for each part of it, a ranked list of all of them, and a scrapbook that gets a sticker from every night.
 
 This repo is the thinking space before the build. Nothing here is decided yet. The markdown files are meant to grow into the blueprint and context an agent or a person builds from later.
 
@@ -10,6 +10,8 @@ This repo is the thinking space before the build. Nothing here is decided yet. T
 | --- | --- |
 | `docs/concept.md` | The idea in one page |
 | `docs/decisions.md` | What has been decided, what is still open, and why |
+| `docs/rfc-v1.md` | The plan for the first version, product and technical |
+| `docs/ideas.md` | Ideas for later, starting with ways to make money |
 | `docs/product/` | Screens, the ranking mechanic, what each kind of event records, and the data model |
 | `research/` | What we need to find out, one file per topic, with the questions and findings |
 | `prototypes/` | Clickable phone prototypes, once they exist |
@@ -19,9 +21,9 @@ This repo is the thinking space before the build. Nothing here is decided yet. T
 | Area | State |
 | --- | --- |
 | Concept | First draft |
-| Decisions | Ten made, the rest open |
-| Research | Data sources and the catalogue flow done, competitors, stack and naming have questions only |
-| Prototypes | One clickable concept and phone prototype in `prototypes/v0-concept/` |
+| Decisions | Fourteen made, the rest open |
+| Research | Data sources, the catalogue flow, naming and agent setup done. Competitors has questions only. |
+| Prototypes | One clickable phone prototype in `prototypes/v0-concept/`, with wide diary cards, photos and videos, and the scrapbook |
 
 ## How the product is meant to ship
 

@@ -14,6 +14,10 @@
 | 8 | The creator edits freely until someone else logs it, then edits need a reason and go in a public history | Cheapest moderation for a small team, as on TMDB and setlist.fm. |
 | 9 | Start with concerts, festivals, comedy and theatre. Sports comes later. | Games need teams and final scores, which nothing else needs. |
 | 10 | The diary and the ranking are one screen, switched between by date and by rank | One home for everything you logged, and one less tab. |
+| 11 | Build with Expo, one codebase for iPhone, Android and web | One person can ship all three. See `rfc-v1.md`. |
+| 12 | Supabase for accounts, the database and photo and video storage | Free to start, and rankings and duplicate checks are ordinary database questions. |
+| 13 | v1 is logging, the scrapbook, accounts, and photos and videos | Friends, sports and payments wait. See `rfc-v1.md`. |
+| 14 | The profile is one scrapbook page with one sticker from every night | Simple to build and easy to show off. More pages are a membership idea in `ideas.md`. |
 
 ## Open
 

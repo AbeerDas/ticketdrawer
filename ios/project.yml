@@ -1,0 +1,61 @@
+name: TicketDrawer
+options:
+  bundleIdPrefix: app.ticketdrawer
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  TicketDrawer:
+    type: application
+    platform: iOS
+    sources: [TicketDrawer]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ticketdrawer.TicketDrawer
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TicketDrawer
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  TicketDrawerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TicketDrawerTests]
+    dependencies:
+      - target: TicketDrawer
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.ticketdrawer.TicketDrawerTests
+  TicketDrawerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TicketDrawerUITests]
+    dependencies:
+      - target: TicketDrawer
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.ticketdrawer.TicketDrawerUITests
+        TEST_TARGET_NAME: TicketDrawer
+        SWIFT_VERSION: "5.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  TicketDrawer:
+    build:
+      targets:
+        TicketDrawer: all
+        TicketDrawerTests: [test]
+        TicketDrawerUITests: [test]
+    test:
+      targets: [TicketDrawerTests, TicketDrawerUITests]

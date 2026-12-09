@@ -2,7 +2,7 @@
 
 Letterboxd for live events. Log every concert, festival, comedy show or play you have been to, with that night's record, your photos and videos, ratings for each part of it, a ranked list of all of them, and a scrapbook that gets a sticker from every night.
 
-This repo is the thinking space before the build. It holds the plan, the research behind it and a clickable prototype. No app code exists yet.
+This repo holds the plan, the research behind it, a clickable prototype and the start of the iPhone app.
 
 ## Start here
 
@@ -61,6 +61,7 @@ It costs nothing to start. The apps run free on the iPhone simulator, the Androi
 | `docs/product/` | Screens, the ranking mechanic, what each kind of event records, and the data model |
 | `research/` | One file per topic with the questions and findings, plus the raw notes behind them |
 | `prototypes/` | Clickable phone prototypes |
+| `ios/` | The iPhone app, in Swift |
 | `AGENTS.md` | How to work in this repo, for people and coding agents |
 
 ## Status
@@ -71,7 +72,7 @@ It costs nothing to start. The apps run free on the iPhone simulator, the Androi
 | Decisions | Seventeen made, eight open |
 | Research | Data sources, the catalogue flow, naming, the stack and agent setup done. Competitors has questions only. |
 | Prototype | One clickable phone prototype with diary cards, photos and videos, logging, ranking and the scrapbook |
-| App | Not started |
+| iPhone app | Diary, logging, ranking and the scrapbook run in the simulator, saved on the phone. Sign in, uploads and video are still to come. See `ios/README.md`. |
 
 ## The biggest risks
 

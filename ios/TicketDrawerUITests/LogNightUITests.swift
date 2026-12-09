@@ -25,7 +25,7 @@ final class LogNightUITests: XCTestCase {
 
         button(containing: "Loved it").tap()
 
-        // The sample diary holds three loved concerts, Velvet Static, Kite Parade and Morrow, best first.
+        // The sample nights hold three loved concerts, Velvet Static, Kite Parade and Morrow, best first.
         // Beating Kite Parade and losing to Velvet Static puts Pale Harbour second of four.
         XCTAssertTrue(button(startingWith: "KITE PARADE").waitForExistence(timeout: 2))
         button(startingWith: "PALE HARBOUR").tap()
@@ -37,8 +37,8 @@ final class LogNightUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Swap the Pale Harbour sticker"].waitForExistence(timeout: 2))
 
-        app.tabBars.buttons["Diary"].tap()
-        app.buttons["By rank"].tap()
+        app.tabBars.buttons["Drawer"].tap()
+        app.buttons["Rank"].tap()
         let card = button(containing: "PALE HARBOUR")
         XCTAssertTrue(card.waitForExistence(timeout: 2))
         XCTAssertTrue(card.label.contains("9.2"), "Second of four loved concerts scores 9.2, got \(card.label)")

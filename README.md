@@ -30,7 +30,7 @@ TicketDrawer is where the night goes afterwards. The name comes from the drawer 
 
 The app has three tabs.
 
-- **Diary.** One card per night with its photos, switched between by date and by rank.
+- **Drawer.** The home screen, under the TicketDrawer name. One ticket stub per night with its photos, switched between by date and by rank.
 - **Log.** Find tonight's event or make its page, then rate it, rank it and add photos.
 - **Profile.** The scrapbook, where every night adds a sticker you can move, resize and swap.
 
@@ -71,8 +71,8 @@ It costs nothing to start. The apps run free on the iPhone simulator, the Androi
 | Concept | First draft |
 | Decisions | Seventeen made, eight open |
 | Research | Data sources, the catalogue flow, naming, the stack and agent setup done. Competitors has questions only. |
-| Prototype | One clickable phone prototype with diary cards, photos and videos, logging, ranking and the scrapbook |
-| iPhone app | Diary, logging, ranking and the scrapbook run in the simulator, saved on the phone. Sign in, uploads and video are still to come. See `ios/README.md`. |
+| Prototype | One clickable phone prototype with night cards, photos and videos, logging, ranking and the scrapbook |
+| iPhone app | The drawer, logging, ranking and the scrapbook run in the simulator, saved on the phone. Sign in, uploads and video are still to come. See `ios/README.md`. |
 
 ## The biggest risks
 
@@ -84,7 +84,7 @@ It costs nothing to start. The apps run free on the iPhone simulator, the Androi
 
 1. Register ticketdrawer.app and the social handles.
 2. Show the prototype to five people who go to a lot of shows.
-3. Build the iPhone app on the simulator, with sign in by email and Google, logging, the diary and the scrapbook. Free.
+3. Build the iPhone app on the simulator, with sign in by email and Google, logging, the drawer and the scrapbook. Free.
 4. Run it on your own iPhone. Free.
 5. Add photos and videos with Supabase, R2 and the upload Worker, all on free plans.
 6. Buy the Apple developer account, add Sign in with Apple and send builds to friends through TestFlight.

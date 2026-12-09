@@ -21,11 +21,11 @@ Three tabs, the same as the prototype.
 
 | Tab | What it shows |
 | --- | --- |
-| Diary | One wide card per night with its photos and videos. Switches between by date and by rank. |
+| Drawer | The home screen, under the TicketDrawer name. One ticket stub per night with its photos and videos. Switches between by date and by rank, and filters by kind from a menu. |
 | Log | Search for tonight's event, or make its page if nobody has. Then rate, rank and add media. |
-| Profile | The scrapbook, then your counts and the top of each ranking. |
+| Profile | Your name and a one-line count of your nights, then the scrapbook. |
 
-Each event page opens from its card in the diary or from search. An Events tab would show only what other people happened to log, since there is no outside catalogue, so it waits until friends and a feed exist.
+Each event page opens from its card in the drawer or from search. An Events tab would show only what other people happened to log, since there is no outside catalogue, so it waits until friends and a feed exist.
 
 ## The main flows
 
@@ -33,7 +33,7 @@ Each event page opens from its card in the diary or from search. An Events tab w
 
 1. Open the app and pick Apple, Google or email.
 2. Pick a username and a display name.
-3. Land on an empty diary with a prompt to log your first night.
+3. Land on an empty drawer with a prompt to log your first night.
 
 Apple requires Sign in with Apple on iPhone when an app offers Google sign in, so all three are there by the App Store release. Sign in with Apple only works once the paid Apple developer account exists, so builds before that offer email and Google only.
 
@@ -93,7 +93,7 @@ The switch has three costs, each with a plan.
 
 - **Every screen is built twice.** The iPhone app comes first. Android follows as a copy of screens that have already settled, which is cheaper than designing twice.
 - **Rules could drift between the apps.** Shared rules live in the database as functions both apps call, so a ranking or a duplicate check works the same on either phone.
-- **The web version is its own build.** It comes after both phone apps, starting with the profile and diary pages people share as links.
+- **The web version is its own build.** It comes after both phone apps, starting with the profile and drawer pages people share as links.
 
 ### Why Supabase over Firebase
 
@@ -157,13 +157,13 @@ The paid Apple account, $99 a year, is needed once friends with iPhones test the
 
 ## Order of work
 
-1. **Build the iPhone app on the simulator.** Swift, with sign in by email codes and Google, logging, the diary and the scrapbook. Costs nothing.
+1. **Build the iPhone app on the simulator.** Swift, with sign in by email codes and Google, logging, the drawer and the scrapbook. Costs nothing.
 2. **Try it on your own iPhone.** Install it from Xcode with a free Apple ID, rebuilding every 7 days. Costs nothing.
 3. **Put photos and videos in.** Supabase, R2 and the upload Worker, all on free plans.
 4. **Friends with iPhones test.** Buy the Apple developer account, add Sign in with Apple, and send builds through TestFlight. $99.
 5. **Build the Android app.** Kotlin, copying the iPhone screens once friends have stopped changing them. Test on the emulator and your own phone over USB, and send Android friends the app file. Costs nothing.
 6. **The stores.** App Store and Google Play release. $25 for Google Play.
-7. **The web version.** Profile and diary pages people can open from a shared link, on Cloudflare Pages.
+7. **The web version.** Profile and drawer pages people can open from a shared link, on Cloudflare Pages.
 
 There is no web proof of concept first. The clickable prototype already does that job, and a web build doesn't help with what still needs proving, like how the camera roll, video and dragging stickers feel on a real phone.
 

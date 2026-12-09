@@ -4,7 +4,7 @@ The iPhone app, in Swift and SwiftUI. It needs Xcode 26 or later and runs on iOS
 
 ## What works
 
-- **Diary.** Every night as a short photo strip, by date or by rank, filtered by kind.
+- **Drawer.** The home screen. Every night as a ticket stub with its photo, filed behind month dividers or sorted by rank, filtered by kind from a menu.
 - **Logging.** Details, photos, a score per part, how it felt, then "which was better" picks that place it in the ranking.
 - **Scrapbook.** Each new night adds a sticker in the emptiest spot on the profile page. In Arrange a sticker moves, resizes, turns and swaps for another from its set.
 - **Night pages.** Photos, score, place in the ranking, part scores and the note, with photos to add and a delete.
@@ -14,7 +14,7 @@ Everything is saved on the phone with SwiftData. A first launch adds eight made-
 ## Still to come
 
 - Sign in with email codes, Google and Apple, through Supabase.
-- Saving nights to Supabase and photos to Cloudflare R2, so a diary survives a new phone.
+- Saving nights to Supabase and photos to Cloudflare R2, so a drawer survives a new phone.
 - Short videos on a night.
 - Real sticker PNGs in place of the drawn stand-ins.
 

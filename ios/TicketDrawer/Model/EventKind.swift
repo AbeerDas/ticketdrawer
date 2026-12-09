@@ -15,6 +15,15 @@ enum EventKind: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    var singular: String {
+        switch self {
+        case .concert: "concert"
+        case .festival: "festival"
+        case .comedy: "comedy show"
+        case .theatre: "play"
+        }
+    }
+
     var plural: String {
         switch self {
         case .concert: "concerts"

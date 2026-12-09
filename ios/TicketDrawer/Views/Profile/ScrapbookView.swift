@@ -31,9 +31,9 @@ struct ScrapbookView: View {
                 .onTapGesture { selectedStickerID = nil }
             }
             .aspectRatio(Scrapbook.pageAspectRatio, contentMode: .fit)
-            .background(Color.paper)
-            .clipShape(RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.separator)))
+            .background { ScrapbookPaper() }
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
 
             if isArranging, let sticker = stickers.first(where: { $0.id == selectedStickerID }),
                let night = nights.first(where: { $0.id == sticker.nightID }) {
@@ -62,9 +62,11 @@ private struct PlacedSticker: View {
 
     var body: some View {
         let width = pageSize.width * min(max(sticker.scale * pinch, Scrapbook.scaleRange.lowerBound), Scrapbook.scaleRange.upperBound)
-        let sticker = StickerView(design: self.sticker.design, title: night.title, venue: night.venue, date: night.date)
+        let sticker = StickerView(
+            design: self.sticker.design, title: night.title, venue: night.venue, date: night.date,
+            photoFileName: night.photoFileNames.first
+        )
             .frame(width: width)
-            .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
             .overlay {
                 if isSelected {
                     RoundedRectangle(cornerRadius: 6).strokeBorder(Color.ink, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
@@ -111,5 +113,107 @@ private struct PlacedSticker: View {
 
     private func clamp(_ value: Double, _ range: ClosedRange<Double>) -> Double {
         min(max(value, range.lowerBound), range.upperBound)
+    }
+}
+
+/// The scrapbook page as a still picture, for sharing.
+struct ScrapbookSnapshot: View {
+    let stickers: [ScrapbookSticker]
+    let nights: [Night]
+    let width: CGFloat
+
+    var body: some View {
+        let size = CGSize(width: width, height: width / Scrapbook.pageAspectRatio)
+        ZStack {
+            ScrapbookPaper()
+            ForEach(stickers.sorted { $0.layer < $1.layer }) { sticker in
+                if let night = nights.first(where: { $0.id == sticker.nightID }) {
+                    StickerView(
+                        design: sticker.design, title: night.title, venue: night.venue, date: night.date,
+                        photoFileName: night.photoFileNames.first
+                    )
+                    .frame(width: size.width * sticker.scale)
+                    .rotationEffect(.degrees(sticker.rotationDegrees))
+                    .position(x: sticker.x * size.width, y: sticker.y * size.height)
+                }
+            }
+        }
+        .frame(width: size.width, height: size.height)
+    }
+
+    /// The page drawn at three times its width in points, sharp enough for a phone screen or a story.
+    func render() -> UIImage? {
+        let renderer = ImageRenderer(content: self)
+        renderer.scale = 3
+        return renderer.uiImage
+    }
+}
+
+/// A journal page under the stickers. Cream paper with a faint dot grid, a gingham patch in one
+/// corner and a torn strip of brown kraft paper along the bottom.
+struct ScrapbookPaper: View {
+    var body: some View {
+        GeometryReader { geometry in
+            let size = geometry.size
+            ZStack(alignment: .topLeading) {
+                Color(hex: 0xFBF8F1)
+                Canvas { context, canvasSize in
+                    let gap: CGFloat = 14
+                    for x in stride(from: gap, to: canvasSize.width, by: gap) {
+                        for y in stride(from: gap, to: canvasSize.height, by: gap) {
+                            context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 1.6, height: 1.6)), with: .color(.black.opacity(0.07)))
+                        }
+                    }
+                }
+                Gingham()
+                    .frame(width: size.width * 0.46, height: size.height * 0.2)
+                    .rotationEffect(.degrees(-5))
+                    .offset(x: size.width * 0.6, y: -size.height * 0.03)
+                TornEdge()
+                    .fill(Color(hex: 0xCFAA80))
+                    .frame(width: size.width * 0.78, height: size.height * 0.4)
+                    .rotationEffect(.degrees(3))
+                    .offset(x: -size.width * 0.06, y: size.height * 0.66)
+                Rectangle()
+                    .fill(Color(hex: 0xA8D8C8).opacity(0.7))
+                    .frame(width: size.width * 0.24, height: 16)
+                    .rotationEffect(.degrees(-28))
+                    .offset(x: size.width * 0.58, y: size.height * 0.64)
+            }
+        }
+        .clipped()
+        .accessibilityHidden(true)
+    }
+}
+
+private struct Gingham: View {
+    var body: some View {
+        Canvas { context, size in
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xFBE3EA)))
+            let check: CGFloat = 10
+            for x in stride(from: 0, to: size.width, by: check * 2) {
+                context.fill(Path(CGRect(x: x, y: 0, width: check, height: size.height)), with: .color(Color(hex: 0xF3A9BE).opacity(0.45)))
+            }
+            for y in stride(from: 0, to: size.height, by: check * 2) {
+                context.fill(Path(CGRect(x: 0, y: y, width: size.width, height: check)), with: .color(Color(hex: 0xF3A9BE).opacity(0.45)))
+            }
+        }
+    }
+}
+
+/// A sheet whose top edge is ragged, like paper torn by hand. The tear is the same every time.
+private struct TornEdge: Shape {
+    nonisolated func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let teeth = 28
+        path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
+        for tooth in 0...teeth {
+            let x = rect.minX + rect.width * CGFloat(tooth) / CGFloat(teeth)
+            let jag = sin(Double(tooth) * 2.3) * 4 + sin(Double(tooth) * 5.1) * 2.5
+            path.addLine(to: CGPoint(x: x, y: rect.minY + 8 + jag))
+        }
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        path.closeSubpath()
+        return path
     }
 }

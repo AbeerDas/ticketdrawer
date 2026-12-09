@@ -1,0 +1,68 @@
+name: iPhone app
+
+on:
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test
+    # GitHub's image with Xcode 27 on Apple silicon. macOS minutes are free on public repositories.
+    runs-on: xcode-27
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the Xcode version
+        run: xcodebuild -version
+
+      - name: Check the Xcode project matches project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          git diff --exit-code -- TicketDrawer.xcodeproj || {
+            echo "TicketDrawer.xcodeproj is out of date. Run xcodegen generate in the ios folder and commit the result."
+            exit 1
+          }
+
+      - name: Pick an iPhone simulator
+        run: |
+          udid=$(xcrun simctl list devices available --json \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; phones=[x for r,ds in d.items() if "iOS" in r for x in ds if x["name"].startswith("iPhone") and "Duo" not in x["name"]]; print(sorted(phones, key=lambda x: not x["name"].endswith("Pro"))[0]["udid"])')
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep "$udid"
+
+      - name: Build and run the unit and UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project TicketDrawer.xcodeproj \
+            -scheme TicketDrawer \
+            -destination "id=$SIMULATOR_UDID" \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild.log | grep -E "error:|Test Case .*(passed|failed)|Test run with|TEST (SUCCEEDED|FAILED)"
+
+      - name: Keep the test results when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            ios/TestResults.xcresult
+            ios/xcodebuild.log
+          retention-days: 7

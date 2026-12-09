@@ -6,7 +6,7 @@ struct TicketDrawerApp: App {
     let container: ModelContainer
 
     init() {
-        // UI tests start each run from the sample nights alone, kept in memory so a run never touches the saved diary.
+        // UI tests start each run from the sample nights alone, kept in memory so a run never touches the nights saved on the simulator.
         let isUITest = ProcessInfo.processInfo.arguments.contains("-ui-testing")
         do {
             container = try ModelContainer(
@@ -28,17 +28,18 @@ struct TicketDrawerApp: App {
 
 /// The three tabs. Logging opens as a sheet over whichever tab is showing, so it never loses your place.
 struct RootView: View {
-    @State private var selectedTab = Tab.diary
+    @State private var selectedTab = Tab.drawer
     @State private var isLogging = false
     @State private var newStickerID: UUID?
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
-    enum Tab { case diary, log, profile }
+    enum Tab { case drawer, log, profile }
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            DiaryView()
-                .tabItem { Label("Diary", systemImage: "book.closed") }
-                .tag(Tab.diary)
+            DrawerView()
+                .tabItem { Label("Drawer", systemImage: "tray.full") }
+                .tag(Tab.drawer)
             Color.clear
                 .tabItem { Label("Log", systemImage: "plus.circle.fill") }
                 .tag(Tab.log)
@@ -52,6 +53,8 @@ struct RootView: View {
                 isLogging = true
             }
         }
+        .tint(Color("AccentColor"))
+        .preferredColorScheme(appearance.colorScheme)
         .sheet(isPresented: $isLogging) {
             LogFlowView { stickerID in
                 isLogging = false

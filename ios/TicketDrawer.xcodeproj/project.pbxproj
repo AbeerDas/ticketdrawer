@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0006E56B0445263FA882F47D /* DiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642B8391A375FD9CC0D2727 /* DiaryView.swift */; };
 		1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */; };
 		17B3D34D61FE9FCFE83413E9 /* Scrapbook.swift in Sources */ = {isa = PBXBuildFile; fileRef = A427A25B8FE321A4977D0B9A /* Scrapbook.swift */; };
+		1D22E689EFCA0A237DE5128F /* NightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5190C6CD9CDDE497260CCE /* NightTests.swift */; };
 		2301BF206DE20219887E89B3 /* StickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE830D70C860FB99CAA60FA /* StickerView.swift */; };
 		2DA2A1D6AF12C35683CA6B27 /* EventKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9C64E1D9814B074865FB62 /* EventKind.swift */; };
 		3153254E247C62AF6E490467 /* StickerDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */; };
@@ -19,14 +19,15 @@
 		405DD48D83687DE7B46BA031 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69326296AAA604E93F1A63AC /* SampleData.swift */; };
 		551B4E47687115F705DB9B18 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6686DEC345C756A71BAAEB60 /* Assets.xcassets */; };
 		70611DA10C24B905D98BA28B /* ScrapbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86351C5D9CA15DC24285B5B /* ScrapbookView.swift */; };
-		78C7B2B29A2D1C4F3AA63161 /* NightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4470E3038CB7BDA6D5C394EE /* NightCard.swift */; };
+		771BF7379312E4018719AE1D /* DrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FC472053CBA65E250EC3A /* DrawerView.swift */; };
 		82B0BF107173D4D429C08CA6 /* ScrapbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */; };
 		94D7C2F8AF5FF7979C5E472D /* TicketDrawerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30709523C5193E09246E36D0 /* TicketDrawerApp.swift */; };
 		9D8F77FF62F2901E2CA4DCBA /* ScrapbookSticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9175841B2D538D423F23C5 /* ScrapbookSticker.swift */; };
 		B0D880E1A5F6CFEC0BAFC207 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB65868A965CDCCD9F033750 /* ProfileView.swift */; };
-		B744857D7095B3A0B9537AE4 /* NightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C193D1A5795A2F4579A462B /* NightDetailView.swift */; };
 		BC3702E659A12F2601BAA5D6 /* Ranking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFAD032853D861FA55EFD94 /* Ranking.swift */; };
+		D7F5F2BEB814104F64F4A235 /* NightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E780D43BA347F57FD3AE1D2A /* NightCard.swift */; };
 		D8629BE4D83BF4AA4A9DD048 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD4D995ED1F21F0F0D326F1 /* Theme.swift */; };
+		E7C5AEFB637B736AA3E19F06 /* NightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11FE4B7DFEB3A886B02B146 /* NightDetailView.swift */; };
 		F206502EEF6DA3CA532C2CA4 /* LogNightUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94F2C52028486FD9E6CE48F /* LogNightUITests.swift */; };
 /* End PBXBuildFile section */
 
@@ -49,13 +50,12 @@
 
 /* Begin PBXFileReference section */
 		0110DB518E7D405867335660 /* LogFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFlowView.swift; sourceTree = "<group>"; };
+		0F5190C6CD9CDDE497260CCE /* NightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightTests.swift; sourceTree = "<group>"; };
 		30709523C5193E09246E36D0 /* TicketDrawerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketDrawerApp.swift; sourceTree = "<group>"; };
 		3AD6F5AE38DE420F56F6976E /* MediaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaStore.swift; sourceTree = "<group>"; };
 		4107C67585AC44BE499B1848 /* Night.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night.swift; sourceTree = "<group>"; };
-		4470E3038CB7BDA6D5C394EE /* NightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightCard.swift; sourceTree = "<group>"; };
-		4642B8391A375FD9CC0D2727 /* DiaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryView.swift; sourceTree = "<group>"; };
-		4C193D1A5795A2F4579A462B /* NightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailView.swift; sourceTree = "<group>"; };
 		5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerDesign.swift; sourceTree = "<group>"; };
+		5F0FC472053CBA65E250EC3A /* DrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerView.swift; sourceTree = "<group>"; };
 		5F9C64E1D9814B074865FB62 /* EventKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKind.swift; sourceTree = "<group>"; };
 		6686DEC345C756A71BAAEB60 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		69326296AAA604E93F1A63AC /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
@@ -67,9 +67,11 @@
 		AEE830D70C860FB99CAA60FA /* StickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerView.swift; sourceTree = "<group>"; };
 		B86351C5D9CA15DC24285B5B /* ScrapbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookView.swift; sourceTree = "<group>"; };
 		BD9175841B2D538D423F23C5 /* ScrapbookSticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookSticker.swift; sourceTree = "<group>"; };
+		C11FE4B7DFEB3A886B02B146 /* NightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailView.swift; sourceTree = "<group>"; };
 		C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingTests.swift; sourceTree = "<group>"; };
 		CCD4D995ED1F21F0F0D326F1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		D94F2C52028486FD9E6CE48F /* LogNightUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogNightUITests.swift; sourceTree = "<group>"; };
+		E780D43BA347F57FD3AE1D2A /* NightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightCard.swift; sourceTree = "<group>"; };
 		F61C8D1FF15C3C28769021E8 /* TicketDrawer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TicketDrawer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB65868A965CDCCD9F033750 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -93,6 +95,16 @@
 			);
 			sourceTree = "<group>";
 		};
+		0B33169415F1621A431A479A /* Drawer */ = {
+			isa = PBXGroup;
+			children = (
+				5F0FC472053CBA65E250EC3A /* DrawerView.swift */,
+				E780D43BA347F57FD3AE1D2A /* NightCard.swift */,
+				C11FE4B7DFEB3A886B02B146 /* NightDetailView.swift */,
+			);
+			path = Drawer;
+			sourceTree = "<group>";
+		};
 		0F453C398856BC4D7EE2410F /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -101,16 +113,6 @@
 				6D5BDBF7A0616D5B472B7AFA /* TicketDrawerUITests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		174295A0F96ABE70C40F76BD /* Diary */ = {
-			isa = PBXGroup;
-			children = (
-				4642B8391A375FD9CC0D2727 /* DiaryView.swift */,
-				4470E3038CB7BDA6D5C394EE /* NightCard.swift */,
-				4C193D1A5795A2F4579A462B /* NightDetailView.swift */,
-			);
-			path = Diary;
 			sourceTree = "<group>";
 		};
 		4BB0C5CBF27F62381F25EE3B /* TicketDrawer */ = {
@@ -167,7 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				CCD4D995ED1F21F0F0D326F1 /* Theme.swift */,
-				174295A0F96ABE70C40F76BD /* Diary */,
+				0B33169415F1621A431A479A /* Drawer */,
 				0540F4883104C842C62ABD1E /* Log */,
 				B2F9C22EEF3EF3157DDD810A /* Profile */,
 				C29D0C1DF33EC5D29C685C9A /* Stickers */,
@@ -178,6 +180,7 @@
 		C248F6419F44E556A1D3B352 /* TicketDrawerTests */ = {
 			isa = PBXGroup;
 			children = (
+				0F5190C6CD9CDDE497260CCE /* NightTests.swift */,
 				C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */,
 				980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */,
 			);
@@ -311,13 +314,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0006E56B0445263FA882F47D /* DiaryView.swift in Sources */,
+				771BF7379312E4018719AE1D /* DrawerView.swift in Sources */,
 				2DA2A1D6AF12C35683CA6B27 /* EventKind.swift in Sources */,
 				3C9C25792B2DC175D89F6B6C /* LogFlowView.swift in Sources */,
 				4045983058DED89CCF9BFED9 /* MediaStore.swift in Sources */,
 				32D8CCC1443097FCD633B698 /* Night.swift in Sources */,
-				78C7B2B29A2D1C4F3AA63161 /* NightCard.swift in Sources */,
-				B744857D7095B3A0B9537AE4 /* NightDetailView.swift in Sources */,
+				D7F5F2BEB814104F64F4A235 /* NightCard.swift in Sources */,
+				E7C5AEFB637B736AA3E19F06 /* NightDetailView.swift in Sources */,
 				B0D880E1A5F6CFEC0BAFC207 /* ProfileView.swift in Sources */,
 				BC3702E659A12F2601BAA5D6 /* Ranking.swift in Sources */,
 				405DD48D83687DE7B46BA031 /* SampleData.swift in Sources */,
@@ -343,6 +346,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D22E689EFCA0A237DE5128F /* NightTests.swift in Sources */,
 				1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */,
 				82B0BF107173D4D429C08CA6 /* ScrapbookTests.swift in Sources */,
 			);

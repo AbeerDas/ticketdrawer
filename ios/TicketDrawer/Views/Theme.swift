@@ -9,6 +9,8 @@ extension Color {
 
     static let paper = Color(hex: 0xF3EADB)
     static let ink = Color(hex: 0x181B31)
+    /// Light grey fields and chips on a white screen, near-black and dark grey at night, like Apple's Photos.
+    static let field = Color(.secondarySystemBackground)
 }
 
 extension Font {

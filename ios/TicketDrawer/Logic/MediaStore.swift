@@ -14,6 +14,10 @@ enum MediaStore {
     /// Writes the photo and returns its file name, or nil when the data isn't an image.
     static func savePhoto(_ data: Data) throws -> String? {
         guard let image = UIImage(data: data) else { return nil }
+        return try savePhoto(image)
+    }
+
+    static func savePhoto(_ image: UIImage) throws -> String? {
         let size = image.size
         let factor = min(1, longestSide / max(size.width, size.height))
         let target = CGSize(width: size.width * factor, height: size.height * factor)

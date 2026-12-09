@@ -1,25 +1,27 @@
 import SwiftUI
 
 /// The drawn stickers that stand in for real sticker PNGs until artist sets are uploaded.
-/// Every night gets three that carry its name, plus two house stickers for its kind.
+/// Every night gets three that carry its name and two house stickers for its kind. A night with
+/// photos also gets a taped print of its first photo, offered first.
 enum StickerDesign: String, Codable, CaseIterable, Identifiable {
-    case badge, ribbon, stamp, ticket, pick, wristband, sun, mic, haha, masks
+    case photo, badge, ribbon, stamp, ticket, pick, wristband, sun, mic, haha, masks
 
     var id: String { rawValue }
 
-    static func set(for kind: EventKind) -> [StickerDesign] {
+    static func set(for kind: EventKind, hasPhoto: Bool) -> [StickerDesign] {
         let house: [StickerDesign] = switch kind {
         case .concert: [.pick, .ticket]
         case .festival: [.wristband, .sun]
         case .comedy: [.mic, .haha]
         case .theatre: [.masks, .ticket]
         }
-        return [.badge, .ribbon, .stamp] + house
+        return (hasPhoto ? [.photo] : []) + [.badge, .ribbon, .stamp] + house
     }
 
     /// Width over height of the drawing.
     var aspectRatio: CGFloat {
         switch self {
+        case .photo: 120 / 146
         case .badge, .sun: 1
         case .ribbon: 200 / 70
         case .stamp: 170 / 92

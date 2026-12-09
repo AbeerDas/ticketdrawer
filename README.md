@@ -92,6 +92,10 @@ It costs nothing to start. The apps run free on the iPhone simulator, the Androi
 
 Gather a first set of stickers for about 20 artists along the way. They're kept in R2 and never in this repo. The full order and what each step costs are in `docs/rfc-v1.md`.
 
+## Setting up to build
+
+Open the repo in Claude Code and accept the plugins it offers. They teach coding agents SwiftUI, Android, Supabase and Cloudflare, and let an agent drive the iPhone simulator and Android emulator. Install Xcode from the Mac App Store first. `research/dev-setup.md` lists each plugin and the few steps left by hand.
+
 ## Ground rules
 
 - This repo is public. No keys, tokens or private data go in it.

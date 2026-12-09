@@ -4,9 +4,17 @@ Notes behind this are in `research_notes/Dev setup/native_skills.md` for Swift a
 
 The app is Swift for iPhone first, then Kotlin for Android. Official tools from Apple, Google and Anthropic cover most of what an agent needs, so community packs fill only the gaps.
 
-## Before anything
+## What's set up
 
-Install Xcode from the Mac App Store. It's free. This Mac has only Apple's command line tools, and every iPhone tool below needs the full Xcode. Android Studio waits until the Android step.
+The repo's `.claude/settings.json` turns on every plugin below except Apple's Xcode plugin, and `.mcp.json` adds Mobile MCP. Anyone who opens the repo in Claude Code is offered all of them.
+
+Three steps are still by hand.
+
+1. Install Xcode from the Mac App Store. It's free but needs your Mac password, so an agent can't do it. Every iPhone tool below needs the full Xcode.
+2. Once Xcode is installed, add Apple's plugin from the repo folder with `claude plugin install xcode@claude-plugins-official -s project`, and accept the command it shows, which asks Xcode where its plugin lives.
+3. The first time Claude Code opens in the repo, approve Mobile MCP, and sign in to Cloudflare when a task first needs it.
+
+Android Studio waits until the Android step. Mobile MCP needs it to reach the Android emulator.
 
 ## For the iPhone app
 
@@ -16,8 +24,8 @@ Install Xcode from the Mac App Store. It's free. This Mac has only Apple's comma
 | Apple's Xcode plugin | `/plugin install xcode@claude-plugins-official` | Made by Apple and listed in Claude Code's official marketplace. The agent builds, runs and tests the app, renders SwiftUI previews, drives the simulator and searches Apple's docs. It comes from the installed Xcode, so it updates with Xcode. If that Xcode doesn't have it yet, Apple's MCP bridge does the same job with `claude mcp add --transport stdio xcode -- xcrun mcpbridge`. |
 | Anthropic's swift-lsp | `/plugin install swift-lsp@claude-plugins-official` | Lets the agent jump to definitions and see errors in Swift files without a full build. Works with the SourceKit-LSP that Xcode already includes. |
 | Paul Hudson's SwiftUI Pro skill | Plugin from https://github.com/twostraws/SwiftUI-Agent-Skill | MIT, the most used SwiftUI skill, covering views, data, navigation, performance and accessibility. Antoine van der Lee's SwiftUI skill is the alternative. Pick one, since two rulebooks compete. |
-| Supabase's skills | Plugin from https://github.com/supabase/agent-skills | MIT and official. Covers Supabase and Postgres practice, including row level security and the database functions both apps call. |
-| Cloudflare's skills | `/plugin install cloudflare@claude-plugins-official` | Official, for the upload Worker and R2. Take the Workers and Wrangler skills and leave the other 23. |
+| Supabase's skills | Plugin from https://github.com/supabase/agent-skills | MIT and official. Covers Supabase and Postgres practice, including row level security and the database functions both apps call. Its connection to Supabase only searches Supabase's docs and can't touch a database. |
+| Cloudflare's skills | `/plugin install cloudflare@claude-plugins-official` | Official, for the upload Worker and R2. Its 22 skills load only when a task needs them. Its connection to Cloudflare can deploy and change things on the account you sign in with. |
 
 ## For the Android app
 
@@ -37,7 +45,7 @@ Install Xcode from the Mac App Store. It's free. This Mac has only Apple's comma
 
 ## Watch out for
 
-- **The Supabase plugin can run SQL.** It's a community plugin that connects the agent to a Supabase project. Point it at a test project, never the one real users are on.
+- **Connections that can change things.** Cloudflare's connection can deploy Workers and change R2 on the signed-in account. Supabase's community plugin, not installed here, can run SQL, so if it's ever added it points at a test project, never the one real users are on.
 - **Licences.** Everything recommended here is MIT or Apache-2.0, or is Apple's own plugin. A few popular packs have no readable licence and are listed as passed over in the notes.
 - **Skills go stale.** Google expects skills to become unnecessary as models improve. Drop one when the agent does fine without it.
 - **The Expo packs no longer apply.** Expo's skills and Callstack's React Native skill from the first version of this page were for the Expo plan.

@@ -6,7 +6,8 @@
     "postgres-best-practices@supabase-agent-skills": true,
     "cloudflare@claude-plugins-official": true,
     "android-skills@android-skills": true,
-    "kotlin-lsp@claude-plugins-official": true
+    "kotlin-lsp@claude-plugins-official": true,
+    "xcode@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "swiftui-agent-skill": {

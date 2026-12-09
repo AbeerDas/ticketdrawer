@@ -6,12 +6,12 @@ The app is Swift for iPhone first, then Kotlin for Android. Official tools from 
 
 ## What's set up
 
-The repo's `.claude/settings.json` turns on every plugin below except Apple's Xcode plugin, and `.mcp.json` adds Mobile MCP. Anyone who opens the repo in Claude Code is offered all of them.
+The repo's `.claude/settings.json` turns on every plugin below, and `.mcp.json` adds Mobile MCP. Anyone who opens the repo in Claude Code is offered all of them.
 
-Three steps are still by hand.
+Three steps are still by hand on each Mac.
 
-1. Install Xcode from the Mac App Store. It's free but needs your Mac password, so an agent can't do it. Every iPhone tool below needs the full Xcode.
-2. Once Xcode is installed, add Apple's plugin from the repo folder with `claude plugin install xcode@claude-plugins-official -s project`, and accept the command it shows, which asks Xcode where its plugin lives.
+1. Install Xcode, then point the Mac's developer tools at it and accept Apple's terms with `sudo xcode-select -s /Applications/Xcode.app && sudo xcodebuild -license accept && xcodebuild -runFirstLaunch`. On a Mac whose App Store download won't start, download Xcode from https://developer.apple.com/download/applications instead. Every iPhone tool below needs the full Xcode.
+2. Run `claude plugin install xcode@claude-plugins-official -s project` in your own terminal and accept the command it shows, which asks Xcode where its plugin lives. Claude Code only lets a person approve that command. Then run `xcodebuild -downloadPlatform iOS` for the iPhone simulator, about 8 GB.
 3. The first time Claude Code opens in the repo, approve Mobile MCP, and sign in to Cloudflare when a task first needs it.
 
 Android Studio waits until the Android step. Mobile MCP needs it to reach the Android emulator.

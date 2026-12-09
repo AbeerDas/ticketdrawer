@@ -2,6 +2,8 @@
 
 Notes behind this are in `research_notes/Dev setup/agent_skills.md`. Checked on GitHub on 8 December 2026.
 
+This was written while the app was planned in Expo. The plan has since moved to Swift and Kotlin, so the Expo and React Native skills below no longer apply, and Swift and Kotlin skills haven't been looked for yet.
+
 ## Recommended starter set
 
 | What | How | Why |

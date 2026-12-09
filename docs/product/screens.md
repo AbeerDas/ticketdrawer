@@ -53,4 +53,4 @@ Your record for others to see.
 
 ## Later, for web
 
-The same screens in a phone-shaped frame. A laptop layout of the profile and diary comes after, since those are what people share as links.
+Built after both phone apps, as its own site. It starts with the profile and diary, since those are what people share as links.

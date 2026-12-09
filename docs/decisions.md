@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | All live events, not concerts only, with sports coming later (see 9) | A diary of everything you went to is the fuller record. The cost is a bigger catalogue, tracked in research. |
 | 2 | Phone first on iPhone and Android, web after | Logging happens at the venue or on the way home, on a phone. |
-| 3 | Web starts as a phone-shaped frame, laptop layout later | One design to prototype first. |
+| 3 | Web comes after both phone apps, starting with the profile and diary pages people share as links | The phone apps are native, so the web is its own build, and shared links are what the web is first needed for. |
 | 4 | Free first | Every data source and service is judged on what its free tier allows before anything paid. |
 | 5 | Public repo | The thinking is shareable. No private data or keys go in it. |
 | 6 | Start as logging and social rating only, with no outside data | No free source allows a paid app to keep past events. Letterboxd only works because TMDB exists, and live events have nothing like it. |
@@ -14,7 +14,7 @@
 | 8 | The creator edits freely until someone else logs it, then edits need a reason and go in a public history | Cheapest moderation for a small team, as on TMDB and setlist.fm. |
 | 9 | Start with concerts, festivals, comedy and theatre. Sports comes later. | Games need teams and final scores, which nothing else needs. |
 | 10 | The diary and the ranking are one screen, switched between by date and by rank | One home for everything you logged, and one less tab. |
-| 11 | Build with Expo, one codebase for iPhone, Android and web | One person can ship all three. Swift and Kotlin were weighed and would make the web version a third app. See `rfc-v1.md`. |
+| 11 | Build natively, Swift for iPhone first, then Kotlin for Android | Faster apps and easier animations, and AI makes writing each screen twice cheap. Expo was the first pick. Shared rules live in the database so the two apps can't disagree. See `rfc-v1.md`. |
 | 12 | Supabase for accounts and the database | Free to start, and rankings and duplicate checks are ordinary database questions. |
 | 13 | v1 is logging, the scrapbook, accounts, and photos and videos | Friends, sports and payments wait. See `rfc-v1.md`. |
 | 14 | The profile is one scrapbook page with one sticker from every night | Simple to build and easy to show off. More pages are a membership idea in `ideas.md`. |

@@ -4,7 +4,7 @@ Status is draft. Product and technical plan for the first build, kept high level
 
 ## What v1 is
 
-A phone app where you log the live events you went to, keep your photos and videos from each night, and grow a scrapbook on your profile with a sticker from every show.
+A phone app for iPhone and Android where you log the live events you went to, keep your photos and videos from each night, and grow a scrapbook on your profile with a sticker from every show.
 
 | In v1 | Not in v1 |
 | --- | --- |
@@ -13,7 +13,7 @@ A phone app where you log the live events you went to, keep your photos and vide
 | Photos and short videos on each log | Lists, year in review, recommendations |
 | Shared event pages made by the first person who logs the night | Outside data such as Ticketmaster or setlist.fm |
 | A one-page scrapbook on your profile, with one sticker per event | Payments and memberships, see `ideas.md` |
-| iPhone and Android, plus the same app on the web in a phone frame | A laptop layout |
+| An iPhone app in Swift, then an Android app in Kotlin | The web version, which comes after both phone apps |
 
 ## Screens
 
@@ -61,43 +61,39 @@ Stickers attach to performers, not events, so an event's performer has to be a r
 
 | Part | Pick | Why |
 | --- | --- | --- |
-| App | Expo, which is React Native with TypeScript | One codebase makes the iPhone, Android and web apps. Free, and the tool agents know best. |
-| Navigation | Expo Router | Tabs and screens from files, and web links work for free |
-| Scrapbook gestures | React Native Gesture Handler and Reanimated | Drag, pinch and twist at full speed, and both run on the web |
-| Picking and taking media | expo-image-picker | Photos and videos from the camera roll or camera |
-| Shrinking media before upload | expo-image-manipulator for photos, a capped quality setting for video | Keeps storage and data costs down |
-| Video playback | expo-video | Plays clips in the cards |
+| iPhone app | Swift with SwiftUI | Apple's own language and screen kit. Fastest on the phone, the easiest animations, and Xcode's tools work fully |
+| Android app | Kotlin with Jetpack Compose | Google's own pair, the Android twin of Swift and SwiftUI |
+| Scrapbook gestures | SwiftUI's drag, pinch and turn gestures on iPhone, Compose's transform gestures on Android | Built in on both, with no extra library |
+| Picking and taking media | Apple's photo picker on iPhone, Android's photo picker on Android | Photos and videos from the camera roll, with no permission prompt for the whole library |
+| Shrinking media before upload | Apple's AVFoundation on iPhone, Media3 Transformer on Android | Photos to about 2,000 pixels and clips to 720p before they leave the phone |
+| Video playback | AVKit on iPhone, Media3 ExoPlayer on Android | Plays clips in the cards |
+| Talking to Supabase | Supabase's Swift library, and the Kotlin library Supabase lists | Sign in, reading and writing the database from each app |
 | Accounts | Supabase Auth | Apple, Google and email codes built in |
 | Database | Supabase Postgres | Events, logs, rankings and duplicate checks are plain tables and queries |
+| Rules both apps share | Postgres functions in Supabase | Where a night lands in a ranking and whether a new event is a duplicate are worked out once in the database, so the two apps can't disagree |
 | Who can read what | Postgres row level security | Your log is yours, the event page is shared, rules sit beside the data |
 | Photos, videos, stickers | Cloudflare R2 | Free to download from, so the cost of scrolling past photos stays at zero. See Storing photos and videos. |
 | Upload permission | A small Cloudflare Worker | Checks the person's Supabase sign in and hands the phone a one-time link to upload one file straight to R2 |
-| Builds and app store submission | EAS, Expo's build service | Free plan has a monthly allowance of builds |
-| Web hosting | Cloudflare Pages on its free plan | The web app is a static site that talks to Supabase, and it sits with R2 and the Worker on one account |
-| Crash reports | Sentry free plan | Know when the app breaks on someone's phone |
-| Running the app while building | Expo development builds, run in the iPhone simulator through Xcode and the Android emulator through Android Studio | The same native project a store build uses, with no Expo Go limits |
+| Builds and app store submission | Xcode uploads to TestFlight and the App Store, Android Studio builds the bundle for Google Play | Free, with no build service in between |
+| Web hosting, later | Cloudflare Pages on its free plan | The web version sits with R2 and the Worker on one account |
+| Crash reports | Sentry free plan | Know when the app breaks on someone's phone, with libraries for both Swift and Kotlin |
+| Running the app while building | The iPhone simulator in Xcode and the Android emulator in Android Studio | Free, with no Apple or Google account |
 | Letting a coding agent test | A mobile MCP server, which lets an agent open the simulators, tap through screens and take screenshots | The agent checks its own work on a real app screen |
 | Finding slow screens | Xcode Instruments on iPhone, Android Studio's profiler on Android | Shows which part of a screen drops frames, such as the scrapbook while dragging |
 
-### Why not Swift and Kotlin
+### Why Swift and Kotlin over Expo
 
-A friend who ships a React Native app made with Expo recommends Swift for iPhone and Kotlin for Android instead. Their reasons are below.
+Expo, which builds iPhone, Android and web apps from one React Native codebase, was the first pick. A friend who ships a React Native app made with Expo recommended native apps instead, and the plan moved to Swift and Kotlin for these reasons.
 
-- **It's faster.** Native apps run faster, and animations are easier to get right.
-- **AI makes two apps cheaper.** With a good AI coding plan, writing the app twice costs much less than it used to.
-- **Better tools.** Xcode's tools for finding slow code work best on a native app.
+- **It's faster.** Native apps run faster, and animations like dragging stickers around the scrapbook are easier to get right.
+- **AI makes two apps cheap.** With a good AI coding plan, writing each screen twice costs much less than it used to.
+- **Better tools.** Xcode and Android Studio work fully, including their tools for finding slow code. The friend's own app left Expo's setup for Xcode and Gradle builds because Expo got in the way.
 
-Their own app moved off Expo's managed setup. They now build and test it through Xcode for iPhone and Gradle for Android, because Expo got in the way.
+The switch has three costs, each with a plan.
 
-Expo stays the pick for v1 for three reasons.
-
-- **The web version.** Swift and Kotlin make two apps, and the web version would be a third, written from scratch. Expo makes all three from one codebase.
-- **One version of each rule.** Every rule, like how a ranking places a night or how a duplicate event is caught, would live in two places and could drift apart.
-- **The scrapbook is light work.** Gesture Handler and Reanimated run drags and pinches on the phone's own animation thread, which is enough for a page of stickers.
-
-Expo's development builds produce the same Xcode and Gradle projects a native app has. So testing through Xcode and Gradle, and profiling with Instruments, work the same way without leaving Expo.
-
-Swift becomes the better pick if v1 drops Android and the web and ships on iPhone only. Kotlin would then wait for later.
+- **Every screen is built twice.** The iPhone app comes first. Android follows as a copy of screens that have already settled, which is cheaper than designing twice.
+- **Rules could drift between the apps.** Shared rules live in the database as functions both apps call, so a ranking or a duplicate check works the same on either phone.
+- **The web version is its own build.** It comes after both phone apps, starting with the profile and diary pages people share as links.
 
 ### Why Supabase over Firebase
 
@@ -142,7 +138,7 @@ The cards load small previews first and full photos only when opened, which keep
 | Google Play developer account | $25 once |
 | Supabase | Free, then $25 a month once the free plan's limits or its pause after a week unused get in the way |
 | Cloudflare R2 and Workers | Free up to 10 GB of files and 100,000 Worker requests a day |
-| Expo builds | Free within the monthly allowance |
+| Xcode and Android Studio | Free |
 | Domain | About $15 a year for a .app |
 
 ## Testing on phones before the stores
@@ -161,12 +157,13 @@ The paid Apple account, $99 a year, is needed once friends with iPhones test the
 
 ## Order of work
 
-1. **Build on the simulators.** Expo development builds on the iPhone simulator and Android emulator. Sign in with email codes and Google, logging, the diary and the scrapbook. Costs nothing.
-2. **Try it on your own phones.** Install it on your own iPhone from Xcode with a free Apple ID, and on an Android phone over USB. Costs nothing.
+1. **Build the iPhone app on the simulator.** Swift, with sign in by email codes and Google, logging, the diary and the scrapbook. Costs nothing.
+2. **Try it on your own iPhone.** Install it from Xcode with a free Apple ID, rebuilding every 7 days. Costs nothing.
 3. **Put photos and videos in.** Supabase, R2 and the upload Worker, all on free plans.
-4. **Friends test.** Buy the Apple developer account, add Sign in with Apple, and send builds through TestFlight. Android friends get the app file. $99.
-5. **The web version.** The same Expo app exported as a website in a phone frame.
-6. **The stores.** App Store and Google Play release. $25 more for Google Play.
+4. **Friends with iPhones test.** Buy the Apple developer account, add Sign in with Apple, and send builds through TestFlight. $99.
+5. **Build the Android app.** Kotlin, copying the iPhone screens once friends have stopped changing them. Test on the emulator and your own phone over USB, and send Android friends the app file. Costs nothing.
+6. **The stores.** App Store and Google Play release. $25 for Google Play.
+7. **The web version.** Profile and diary pages people can open from a shared link, on Cloudflare Pages.
 
 There is no web proof of concept first. The clickable prototype already does that job, and a web build doesn't help with what still needs proving, like how the camera roll, video and dragging stickers feel on a real phone.
 
@@ -186,7 +183,6 @@ There is no web proof of concept first. The clickable prototype already does tha
 ## Sources
 
 - Supabase pricing, https://supabase.com/pricing
-- Expo pricing, https://expo.dev/pricing
 - Cloudflare Stream pricing, https://developers.cloudflare.com/stream/pricing
 - Cloudflare R2 pricing, https://developers.cloudflare.com/r2/pricing/
 - Cloudflare Workers limits, https://developers.cloudflare.com/workers/platform/limits/

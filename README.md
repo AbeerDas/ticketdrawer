@@ -26,7 +26,7 @@ TicketDrawer is where the night goes afterwards. The name comes from the drawer 
 | Photos and short videos on each log | Lists, year in review, recommendations |
 | Shared event pages made by the first person who logs the night | Outside data such as Ticketmaster or setlist.fm |
 | A one-page scrapbook on your profile, with one sticker per event | Payments and memberships |
-| iPhone and Android, plus the same app on the web in a phone frame | A laptop layout |
+| An iPhone app in Swift, then an Android app in Kotlin | The web version, which comes after both phone apps |
 
 The app has three tabs.
 
@@ -38,16 +38,17 @@ The app has three tabs.
 
 | Part | Pick |
 | --- | --- |
-| App for iPhone, Android and web | Expo, which is React Native with TypeScript |
+| iPhone app | Swift with SwiftUI |
+| Android app | Kotlin with Jetpack Compose, built after the iPhone app |
 | Accounts and database | Supabase |
 | Photos, videos and stickers | Cloudflare R2, which charges nothing for downloads, with a small Cloudflare Worker that gives out upload permission |
 | Web hosting | Cloudflare Pages |
-| Builds and app store submission | EAS, Expo's build service |
+| Builds and app store submission | Xcode for iPhone, Android Studio for Android |
 | Crash reports | Sentry |
 
-Swift for iPhone and Kotlin for Android were weighed against Expo. They run faster, but the web version would become a third app built from scratch. `docs/rfc-v1.md` has the full trade-off.
+Expo, which builds every platform from one codebase, was the first pick. The plan moved to native apps because they run faster, animate more easily and AI makes writing each screen twice cheap. Rules both apps need, like where a night lands in a ranking, live in the database so the apps can't disagree. `docs/rfc-v1.md` has the full trade-off.
 
-It costs nothing to start. The app runs free on the iPhone simulator, the Android emulator and your own phones. On iPhone a free build stops opening after 7 days and needs rebuilding. The Apple developer account, $99 a year, is needed once friends with iPhones test it. Google Play is $25 once, for the store release.
+It costs nothing to start. The apps run free on the iPhone simulator, the Android emulator and your own phones. On iPhone a free build stops opening after 7 days and needs rebuilding. The Apple developer account, $99 a year, is needed once friends with iPhones test it. Google Play is $25 once, for the store release.
 
 ## Where things are
 
@@ -82,11 +83,12 @@ It costs nothing to start. The app runs free on the iPhone simulator, the Androi
 
 1. Register ticketdrawer.app and the social handles.
 2. Show the prototype to five people who go to a lot of shows.
-3. Build the Expo app on the iPhone simulator and Android emulator, with sign in by email and Google, logging, the diary and the scrapbook. Free.
-4. Run it on your own iPhone and Android phone. Free.
+3. Build the iPhone app on the simulator, with sign in by email and Google, logging, the diary and the scrapbook. Free.
+4. Run it on your own iPhone. Free.
 5. Add photos and videos with Supabase, R2 and the upload Worker, all on free plans.
 6. Buy the Apple developer account, add Sign in with Apple and send builds to friends through TestFlight.
-7. Export the same app as the web version, then release to the App Store and Google Play.
+7. Build the Android app in Kotlin from the settled iPhone screens. Free.
+8. Release to the App Store and Google Play, then build the web pages people share as links.
 
 Gather a first set of stickers for about 20 artists along the way. They're kept in R2 and never in this repo. The full order and what each step costs are in `docs/rfc-v1.md`.
 

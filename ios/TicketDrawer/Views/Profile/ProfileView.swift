@@ -13,8 +13,10 @@ struct ProfileView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var isArranging = false
     @State private var sharedPage: SharedImage?
-    /// How far each night's run of photos sits from the top of the screen, so the label can name the one scrolled to.
+    /// Where each night's run of photos starts on screen, so the corner label can name the one scrolled under it.
     @State private var galleryTops: [UUID: CGFloat] = [:]
+    /// Where the corner label sits on screen, just under the top bar.
+    @State private var labelTop: CGFloat = 0
 
     var body: some View {
         NavigationStack {
@@ -38,11 +40,23 @@ struct ProfileView: View {
                 }
                 .padding()
             }
-            .coordinateSpace(.named(Self.scrollSpace))
-            .overlay(alignment: .topLeading) { galleryLabel }
+            .overlay(alignment: .topLeading) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.clear.frame(height: 0)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { labelTop = $0 }
+                    galleryLabel
+                }
+            }
             .scrollDisabled(isArranging)
             .scrollDismissesKeyboard(.immediately)
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(colorScheme == .dark ? "Light mode" : "Dark mode", systemImage: colorScheme == .dark ? "sun.max" : "moon") {
+                        appearance = colorScheme == .dark ? .light : .dark
+                    }
+                }
+            }
             .navigationDestination(for: UUID.self) { id in
                 if let night = nights.first(where: { $0.id == id }) { NightDetailView(night: night) }
             }
@@ -52,8 +66,6 @@ struct ProfileView: View {
             .sheet(item: $sharedPage) { ShareSheet(image: $0.image) }
         }
     }
-
-    private static let scrollSpace = "profile"
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
@@ -66,12 +78,6 @@ struct ProfileView: View {
                 Text("\(nights.count) \(nights.count == 1 ? "night" : "nights")").font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
-            Button(colorScheme == .dark ? "Light mode" : "Dark mode", systemImage: colorScheme == .dark ? "sun.max" : "moon") {
-                appearance = colorScheme == .dark ? .light : .dark
-            }
-            .labelStyle(.iconOnly)
-            .font(.title3)
-            .foregroundStyle(.primary)
         }
     }
 
@@ -94,11 +100,12 @@ struct ProfileView: View {
                                         }
                                     }
                                     .clipped()
+                                    .contentShape(Rectangle())
                             }
                             .accessibilityLabel("Photo from \(night.title)")
                         }
                     }
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.scrollSpace)).minY } action: { top in
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { top in
                         galleryTops[night.id] = top
                     }
                 }
@@ -109,7 +116,7 @@ struct ProfileView: View {
 
     /// The night whose photos are at the top of the screen, named in the corner as you scroll, the way Photos shows the date.
     @ViewBuilder private var galleryLabel: some View {
-        let scrolledTo = nightsWithPhotos.last { (galleryTops[$0.id] ?? .infinity) <= 8 }
+        let scrolledTo = nightsWithPhotos.last { (galleryTops[$0.id] ?? .infinity) <= labelTop + 8 }
         if let night = scrolledTo {
             VStack(alignment: .leading, spacing: 0) {
                 Text(night.title).font(.headline)

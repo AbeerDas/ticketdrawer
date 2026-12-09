@@ -29,6 +29,7 @@ struct NightCard: View {
             }
             .overlay { TicketStub.Perforation().stroke(.white.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: [2, 4])) }
             .clipShape(TicketStub())
+            .contentShape(TicketStub())
             .accessibilityElement(children: .combine)
     }
 }

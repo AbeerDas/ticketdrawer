@@ -3,3 +3,5 @@ xcuserdata/
 *.xcuserstate
 ios/build/
 DerivedData/
+ios/TestResults.xcresult/
+ios/xcodebuild.log

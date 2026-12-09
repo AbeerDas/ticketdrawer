@@ -17,7 +17,6 @@ struct DrawerView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    Wordmark()
                     controls
                     ForEach(orderedNights) { night in
                         NavigationLink(value: night.id) {
@@ -32,7 +31,10 @@ struct DrawerView: View {
                 .padding(.horizontal)
             }
             .background(Color(.systemBackground))
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) { Wordmark() }
+            }
             .navigationDestination(for: UUID.self) { id in
                 if let night = nights.first(where: { $0.id == id }) {
                     NightDetailView(night: night)
@@ -80,15 +82,9 @@ struct DrawerView: View {
     }
 }
 
-/// The app's name, with a small pull underneath like the handle on a drawer.
 private struct Wordmark: View {
     var body: some View {
-        VStack(spacing: 3) {
-            Text("TICKETDRAWER").font(.poster(26)).tracking(1.5)
-            Capsule().fill(.secondary.opacity(0.5)).frame(width: 34, height: 4)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 4)
+        Text("TICKETDRAWER").font(.poster(24)).tracking(1.5)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("TicketDrawer")
         .accessibilityAddTraits(.isHeader)
@@ -115,6 +111,7 @@ private struct OrderSwitch: View {
                                 Capsule().fill(Color.primary).matchedGeometryEffect(id: "thumb", in: thumb)
                             }
                         }
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(order == option ? .isSelected : [])

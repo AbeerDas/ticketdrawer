@@ -1,0 +1,650 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0006E56B0445263FA882F47D /* DiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642B8391A375FD9CC0D2727 /* DiaryView.swift */; };
+		1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */; };
+		17B3D34D61FE9FCFE83413E9 /* Scrapbook.swift in Sources */ = {isa = PBXBuildFile; fileRef = A427A25B8FE321A4977D0B9A /* Scrapbook.swift */; };
+		2301BF206DE20219887E89B3 /* StickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE830D70C860FB99CAA60FA /* StickerView.swift */; };
+		2DA2A1D6AF12C35683CA6B27 /* EventKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9C64E1D9814B074865FB62 /* EventKind.swift */; };
+		3153254E247C62AF6E490467 /* StickerDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */; };
+		32D8CCC1443097FCD633B698 /* Night.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4107C67585AC44BE499B1848 /* Night.swift */; };
+		3C9C25792B2DC175D89F6B6C /* LogFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0110DB518E7D405867335660 /* LogFlowView.swift */; };
+		4045983058DED89CCF9BFED9 /* MediaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD6F5AE38DE420F56F6976E /* MediaStore.swift */; };
+		405DD48D83687DE7B46BA031 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69326296AAA604E93F1A63AC /* SampleData.swift */; };
+		551B4E47687115F705DB9B18 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6686DEC345C756A71BAAEB60 /* Assets.xcassets */; };
+		70611DA10C24B905D98BA28B /* ScrapbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86351C5D9CA15DC24285B5B /* ScrapbookView.swift */; };
+		78C7B2B29A2D1C4F3AA63161 /* NightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4470E3038CB7BDA6D5C394EE /* NightCard.swift */; };
+		82B0BF107173D4D429C08CA6 /* ScrapbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */; };
+		94D7C2F8AF5FF7979C5E472D /* TicketDrawerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30709523C5193E09246E36D0 /* TicketDrawerApp.swift */; };
+		9D8F77FF62F2901E2CA4DCBA /* ScrapbookSticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9175841B2D538D423F23C5 /* ScrapbookSticker.swift */; };
+		B0D880E1A5F6CFEC0BAFC207 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB65868A965CDCCD9F033750 /* ProfileView.swift */; };
+		B744857D7095B3A0B9537AE4 /* NightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C193D1A5795A2F4579A462B /* NightDetailView.swift */; };
+		BC3702E659A12F2601BAA5D6 /* Ranking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFAD032853D861FA55EFD94 /* Ranking.swift */; };
+		D8629BE4D83BF4AA4A9DD048 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD4D995ED1F21F0F0D326F1 /* Theme.swift */; };
+		F206502EEF6DA3CA532C2CA4 /* LogNightUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94F2C52028486FD9E6CE48F /* LogNightUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		230952E554E18E6641BA5572 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67C303E22EDA27FFBB34BE42 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 211B04B05C56485771FA246C;
+			remoteInfo = TicketDrawer;
+		};
+		E3947A4984DFE2D55F8423D7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67C303E22EDA27FFBB34BE42 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 211B04B05C56485771FA246C;
+			remoteInfo = TicketDrawer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0110DB518E7D405867335660 /* LogFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFlowView.swift; sourceTree = "<group>"; };
+		30709523C5193E09246E36D0 /* TicketDrawerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketDrawerApp.swift; sourceTree = "<group>"; };
+		3AD6F5AE38DE420F56F6976E /* MediaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaStore.swift; sourceTree = "<group>"; };
+		4107C67585AC44BE499B1848 /* Night.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night.swift; sourceTree = "<group>"; };
+		4470E3038CB7BDA6D5C394EE /* NightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightCard.swift; sourceTree = "<group>"; };
+		4642B8391A375FD9CC0D2727 /* DiaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryView.swift; sourceTree = "<group>"; };
+		4C193D1A5795A2F4579A462B /* NightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailView.swift; sourceTree = "<group>"; };
+		5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerDesign.swift; sourceTree = "<group>"; };
+		5F9C64E1D9814B074865FB62 /* EventKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKind.swift; sourceTree = "<group>"; };
+		6686DEC345C756A71BAAEB60 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		69326296AAA604E93F1A63AC /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		6A9308C935DB83BAE360157F /* TicketDrawerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TicketDrawerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D5BDBF7A0616D5B472B7AFA /* TicketDrawerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TicketDrawerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8DFAD032853D861FA55EFD94 /* Ranking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ranking.swift; sourceTree = "<group>"; };
+		980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookTests.swift; sourceTree = "<group>"; };
+		A427A25B8FE321A4977D0B9A /* Scrapbook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scrapbook.swift; sourceTree = "<group>"; };
+		AEE830D70C860FB99CAA60FA /* StickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerView.swift; sourceTree = "<group>"; };
+		B86351C5D9CA15DC24285B5B /* ScrapbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookView.swift; sourceTree = "<group>"; };
+		BD9175841B2D538D423F23C5 /* ScrapbookSticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrapbookSticker.swift; sourceTree = "<group>"; };
+		C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingTests.swift; sourceTree = "<group>"; };
+		CCD4D995ED1F21F0F0D326F1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		D94F2C52028486FD9E6CE48F /* LogNightUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogNightUITests.swift; sourceTree = "<group>"; };
+		F61C8D1FF15C3C28769021E8 /* TicketDrawer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TicketDrawer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB65868A965CDCCD9F033750 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0540F4883104C842C62ABD1E /* Log */ = {
+			isa = PBXGroup;
+			children = (
+				0110DB518E7D405867335660 /* LogFlowView.swift */,
+			);
+			path = Log;
+			sourceTree = "<group>";
+		};
+		089F840AB201A72BD8A4552B = {
+			isa = PBXGroup;
+			children = (
+				4BB0C5CBF27F62381F25EE3B /* TicketDrawer */,
+				C248F6419F44E556A1D3B352 /* TicketDrawerTests */,
+				542FAF6EDD1FC8A6540381AF /* TicketDrawerUITests */,
+				0F453C398856BC4D7EE2410F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0F453C398856BC4D7EE2410F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F61C8D1FF15C3C28769021E8 /* TicketDrawer.app */,
+				6A9308C935DB83BAE360157F /* TicketDrawerTests.xctest */,
+				6D5BDBF7A0616D5B472B7AFA /* TicketDrawerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		174295A0F96ABE70C40F76BD /* Diary */ = {
+			isa = PBXGroup;
+			children = (
+				4642B8391A375FD9CC0D2727 /* DiaryView.swift */,
+				4470E3038CB7BDA6D5C394EE /* NightCard.swift */,
+				4C193D1A5795A2F4579A462B /* NightDetailView.swift */,
+			);
+			path = Diary;
+			sourceTree = "<group>";
+		};
+		4BB0C5CBF27F62381F25EE3B /* TicketDrawer */ = {
+			isa = PBXGroup;
+			children = (
+				6686DEC345C756A71BAAEB60 /* Assets.xcassets */,
+				30709523C5193E09246E36D0 /* TicketDrawerApp.swift */,
+				66BFFBE388D842E215CE8184 /* Logic */,
+				88433BF50120F47354AC7698 /* Model */,
+				B81FD7B855D4AA23183E3772 /* Views */,
+			);
+			path = TicketDrawer;
+			sourceTree = "<group>";
+		};
+		542FAF6EDD1FC8A6540381AF /* TicketDrawerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D94F2C52028486FD9E6CE48F /* LogNightUITests.swift */,
+			);
+			path = TicketDrawerUITests;
+			sourceTree = "<group>";
+		};
+		66BFFBE388D842E215CE8184 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				3AD6F5AE38DE420F56F6976E /* MediaStore.swift */,
+				8DFAD032853D861FA55EFD94 /* Ranking.swift */,
+				A427A25B8FE321A4977D0B9A /* Scrapbook.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		88433BF50120F47354AC7698 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				5F9C64E1D9814B074865FB62 /* EventKind.swift */,
+				4107C67585AC44BE499B1848 /* Night.swift */,
+				69326296AAA604E93F1A63AC /* SampleData.swift */,
+				BD9175841B2D538D423F23C5 /* ScrapbookSticker.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		B2F9C22EEF3EF3157DDD810A /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				FB65868A965CDCCD9F033750 /* ProfileView.swift */,
+				B86351C5D9CA15DC24285B5B /* ScrapbookView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		B81FD7B855D4AA23183E3772 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CCD4D995ED1F21F0F0D326F1 /* Theme.swift */,
+				174295A0F96ABE70C40F76BD /* Diary */,
+				0540F4883104C842C62ABD1E /* Log */,
+				B2F9C22EEF3EF3157DDD810A /* Profile */,
+				C29D0C1DF33EC5D29C685C9A /* Stickers */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C248F6419F44E556A1D3B352 /* TicketDrawerTests */ = {
+			isa = PBXGroup;
+			children = (
+				C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */,
+				980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */,
+			);
+			path = TicketDrawerTests;
+			sourceTree = "<group>";
+		};
+		C29D0C1DF33EC5D29C685C9A /* Stickers */ = {
+			isa = PBXGroup;
+			children = (
+				5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */,
+				AEE830D70C860FB99CAA60FA /* StickerView.swift */,
+			);
+			path = Stickers;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		211B04B05C56485771FA246C /* TicketDrawer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 973D619C0A0EF24BA1DF334C /* Build configuration list for PBXNativeTarget "TicketDrawer" */;
+			buildPhases = (
+				BE31B30379FC6458C191A7EF /* Sources */,
+				238DF4E3BED38ECE5341B3D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TicketDrawer;
+			packageProductDependencies = (
+			);
+			productName = TicketDrawer;
+			productReference = F61C8D1FF15C3C28769021E8 /* TicketDrawer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5227334D6C34506661ED1B0F /* TicketDrawerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1354B7B373D56B07C4CBF3A /* Build configuration list for PBXNativeTarget "TicketDrawerTests" */;
+			buildPhases = (
+				FCAF5663B812D0DD91E25E4A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				880B11437B785C820F50F344 /* PBXTargetDependency */,
+			);
+			name = TicketDrawerTests;
+			packageProductDependencies = (
+			);
+			productName = TicketDrawerTests;
+			productReference = 6A9308C935DB83BAE360157F /* TicketDrawerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6E1BD8A208C946F2F4887BA0 /* TicketDrawerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82F27F14F67B61607D050710 /* Build configuration list for PBXNativeTarget "TicketDrawerUITests" */;
+			buildPhases = (
+				EB5B30D9A19599ABA72B36A8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				84EA24A7C2141DDC3C2BE8A7 /* PBXTargetDependency */,
+			);
+			name = TicketDrawerUITests;
+			packageProductDependencies = (
+			);
+			productName = TicketDrawerUITests;
+			productReference = 6D5BDBF7A0616D5B472B7AFA /* TicketDrawerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		67C303E22EDA27FFBB34BE42 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					211B04B05C56485771FA246C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					5227334D6C34506661ED1B0F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					6E1BD8A208C946F2F4887BA0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 211B04B05C56485771FA246C;
+					};
+				};
+			};
+			buildConfigurationList = A35190329A2CE5DEE708AAF5 /* Build configuration list for PBXProject "TicketDrawer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 089F840AB201A72BD8A4552B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0F453C398856BC4D7EE2410F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				211B04B05C56485771FA246C /* TicketDrawer */,
+				5227334D6C34506661ED1B0F /* TicketDrawerTests */,
+				6E1BD8A208C946F2F4887BA0 /* TicketDrawerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		238DF4E3BED38ECE5341B3D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				551B4E47687115F705DB9B18 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BE31B30379FC6458C191A7EF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0006E56B0445263FA882F47D /* DiaryView.swift in Sources */,
+				2DA2A1D6AF12C35683CA6B27 /* EventKind.swift in Sources */,
+				3C9C25792B2DC175D89F6B6C /* LogFlowView.swift in Sources */,
+				4045983058DED89CCF9BFED9 /* MediaStore.swift in Sources */,
+				32D8CCC1443097FCD633B698 /* Night.swift in Sources */,
+				78C7B2B29A2D1C4F3AA63161 /* NightCard.swift in Sources */,
+				B744857D7095B3A0B9537AE4 /* NightDetailView.swift in Sources */,
+				B0D880E1A5F6CFEC0BAFC207 /* ProfileView.swift in Sources */,
+				BC3702E659A12F2601BAA5D6 /* Ranking.swift in Sources */,
+				405DD48D83687DE7B46BA031 /* SampleData.swift in Sources */,
+				17B3D34D61FE9FCFE83413E9 /* Scrapbook.swift in Sources */,
+				9D8F77FF62F2901E2CA4DCBA /* ScrapbookSticker.swift in Sources */,
+				70611DA10C24B905D98BA28B /* ScrapbookView.swift in Sources */,
+				3153254E247C62AF6E490467 /* StickerDesign.swift in Sources */,
+				2301BF206DE20219887E89B3 /* StickerView.swift in Sources */,
+				D8629BE4D83BF4AA4A9DD048 /* Theme.swift in Sources */,
+				94D7C2F8AF5FF7979C5E472D /* TicketDrawerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB5B30D9A19599ABA72B36A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F206502EEF6DA3CA532C2CA4 /* LogNightUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCAF5663B812D0DD91E25E4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */,
+				82B0BF107173D4D429C08CA6 /* ScrapbookTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		84EA24A7C2141DDC3C2BE8A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 211B04B05C56485771FA246C /* TicketDrawer */;
+			targetProxy = 230952E554E18E6641BA5572 /* PBXContainerItemProxy */;
+		};
+		880B11437B785C820F50F344 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 211B04B05C56485771FA246C /* TicketDrawer */;
+			targetProxy = E3947A4984DFE2D55F8423D7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		107B52874B0F44D3BA31DAFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TicketDrawer;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		136BD456E3F4414F04E8D6B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		1CA3DFC48E73BAC7A078C65A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TicketDrawer;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		61ED1814AA63070808C6CDFA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicketDrawer.app/TicketDrawer";
+			};
+			name = Release;
+		};
+		91248F9F87AB93200D2B744E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawerUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TicketDrawer;
+			};
+			name = Release;
+		};
+		B20007AEB8BA439369BA0C85 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		ED2ADDA5388C5D30F0254F83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TicketDrawer.app/TicketDrawer";
+			};
+			name = Debug;
+		};
+		FE0B14D6C582115A62E04718 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ticketdrawer.TicketDrawerUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TicketDrawer;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		82F27F14F67B61607D050710 /* Build configuration list for PBXNativeTarget "TicketDrawerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE0B14D6C582115A62E04718 /* Debug */,
+				91248F9F87AB93200D2B744E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		973D619C0A0EF24BA1DF334C /* Build configuration list for PBXNativeTarget "TicketDrawer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				107B52874B0F44D3BA31DAFD /* Debug */,
+				1CA3DFC48E73BAC7A078C65A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A35190329A2CE5DEE708AAF5 /* Build configuration list for PBXProject "TicketDrawer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20007AEB8BA439369BA0C85 /* Debug */,
+				136BD456E3F4414F04E8D6B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1354B7B373D56B07C4CBF3A /* Build configuration list for PBXNativeTarget "TicketDrawerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED2ADDA5388C5D30F0254F83 /* Debug */,
+				61ED1814AA63070808C6CDFA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 67C303E22EDA27FFBB34BE42 /* Project object */;
+}

@@ -9,10 +9,8 @@ extension Color {
 
     static let paper = Color(hex: 0xF3EADB)
     static let ink = Color(hex: 0x181B31)
-    /// A warm off-white behind the home screen and profile, like the inside of a wooden drawer, and near-black at night.
-    static let drawerBackground = Color(UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(red: 0.08, green: 0.08, blue: 0.1, alpha: 1) : UIColor(red: 0.96, green: 0.94, blue: 0.9, alpha: 1)
-    })
+    /// Light grey fields and chips on a white screen, near-black and dark grey at night, like Apple's Photos.
+    static let field = Color(.secondarySystemBackground)
 }
 
 extension Font {

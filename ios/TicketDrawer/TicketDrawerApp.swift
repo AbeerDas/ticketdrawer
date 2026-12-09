@@ -31,6 +31,7 @@ struct RootView: View {
     @State private var selectedTab = Tab.drawer
     @State private var isLogging = false
     @State private var newStickerID: UUID?
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
     enum Tab { case drawer, log, profile }
 
@@ -52,6 +53,8 @@ struct RootView: View {
                 isLogging = true
             }
         }
+        .tint(Color("AccentColor"))
+        .preferredColorScheme(appearance.colorScheme)
         .sheet(isPresented: $isLogging) {
             LogFlowView { stickerID in
                 isLogging = false

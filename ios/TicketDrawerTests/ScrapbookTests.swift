@@ -35,11 +35,15 @@ struct ScrapbookTests {
 
     @Test func everyKindUnlocksItsNamedStickersAndTwoHouseOnes() {
         for kind in EventKind.allCases {
-            let set = StickerDesign.set(for: kind)
+            let set = StickerDesign.set(for: kind, hasPhoto: false)
             #expect(set.count == 5)
             #expect(Array(set.prefix(3)) == [.badge, .ribbon, .stamp])
         }
-        #expect(StickerDesign.set(for: .comedy).suffix(2) == [.mic, .haha])
+        #expect(StickerDesign.set(for: .comedy, hasPhoto: false).suffix(2) == [.mic, .haha])
+    }
+
+    @Test func aNightWithPhotosOffersItsPrintFirst() {
+        #expect(StickerDesign.set(for: .concert, hasPhoto: true) == [.photo, .badge, .ribbon, .stamp, .pick, .ticket])
     }
 
     @Test func sameTitleAlwaysGetsTheSameInk() {

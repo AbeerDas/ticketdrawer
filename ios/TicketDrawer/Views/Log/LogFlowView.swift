@@ -50,27 +50,39 @@ struct LogFlowView: View {
         .interactiveDismissDisabled(step != .details)
     }
 
+    /// The night's details, filled in on a blank ticket.
     private var detailsStep: some View {
-        Form {
-            Picker("Kind", selection: $kind) {
-                ForEach(EventKind.allCases) { Text($0.label).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            Section("The night") {
-                TextField(kind == .festival ? "Festival and day" : "Who performed", text: $title)
-                TextField("Venue", text: $venue)
-                TextField("City", text: $city)
-                DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
-            }
-            .autocorrectionDisabled()
-            Section("Photos") {
-                PhotosPicker(selection: $pickedPhotos, matching: .images) {
-                    Label(photoFileNames.isEmpty ? "Add photos" : "\(photoFileNames.count) added, add more", systemImage: "photo.on.rectangle")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 8) {
+                    ForEach(EventKind.allCases) { option in
+                        KindTag(label: option.label, isSelected: kind == option) { kind = option }
+                    }
                 }
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("ADMIT ONE").font(.system(size: 11, weight: .medium, design: .monospaced)).tracking(2)
+                        .foregroundStyle(kind.posterColors[0])
+                    TextField(kind == .festival ? "Festival and day" : "Who performed", text: $title)
+                        .font(.poster(32))
+                    HStack(alignment: .top, spacing: 14) {
+                        TicketField(label: "VENUE") { TextField("Venue", text: $venue) }
+                        TicketField(label: "CITY") { TextField("City", text: $city) }
+                    }
+                    TicketField(label: "DATE") {
+                        DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date).labelsHidden()
+                    }
+                    Color.clear.frame(height: BlankTicket.stubHeight - 14)
+                        .overlay(alignment: .leading) { photoStrip }
+                }
+                .autocorrectionDisabled()
+                .padding(18)
+                .background(Color.field, in: BlankTicket())
+                .overlay { BlankTicket.Perforation().stroke(.secondary.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [3, 4])) }
             }
+            .padding()
         }
         .scrollDismissesKeyboard(.interactively)
-        .navigationTitle("Log a night")
+        .navigationTitle("New ticket")
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Next") { step = .rate }
@@ -82,29 +94,63 @@ struct LogFlowView: View {
         }
     }
 
-    private var rateStep: some View {
-        Form {
-            Section("Score each part from 1 to 5") {
-                ForEach(kind.parts, id: \.self) { part in
-                    HStack {
-                        Text(part)
-                        Spacer()
-                        ForEach(1...5, id: \.self) { value in
-                            Button {
-                                partScores[part] = value
-                            } label: {
-                                Image(systemName: value <= (partScores[part] ?? 0) ? "star.fill" : "star")
-                            }
-                            .buttonStyle(.borderless)
-                            .accessibilityLabel("\(part) \(value) out of 5")
-                        }
+    /// The tear-off end of the ticket, holding the night's photos as small tilted prints.
+    private var photoStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 10) {
+                PhotosPicker(selection: $pickedPhotos, matching: .images) {
+                    VStack(spacing: 4) {
+                        Image(systemName: "plus")
+                        Text("Photos").font(.caption2.weight(.semibold))
+                    }
+                    .frame(width: 64, height: 64)
+                    .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 8))
+                }
+                ForEach(Array(photoFileNames.enumerated()), id: \.element) { index, name in
+                    if let image = MediaStore.image(named: name) {
+                        Image(uiImage: image).resizable().scaledToFill()
+                            .frame(width: 58, height: 58).clipped()
+                            .padding(3).background(.white)
+                            .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+                            .rotationEffect(.degrees(index.isMultiple(of: 2) ? -4 : 3))
                     }
                 }
             }
-            Section("Note") {
-                TextField("What do you want to remember?", text: $note, axis: .vertical).lineLimit(3...6)
-            }
+            .padding(.vertical, 6)
         }
+    }
+
+    private var rateStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("How was each part?").font(.poster(30))
+                VStack(spacing: 14) {
+                    ForEach(kind.parts, id: \.self) { part in
+                        HStack {
+                            Text(part).font(.headline)
+                            Spacer()
+                            ForEach(1...5, id: \.self) { value in
+                                Button {
+                                    partScores[part] = value
+                                } label: {
+                                    Circle()
+                                        .fill(value <= (partScores[part] ?? 0) ? kind.posterColors[0] : Color(.tertiarySystemFill))
+                                        .frame(width: 26, height: 26)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("\(part) \(value) out of 5")
+                            }
+                        }
+                    }
+                }
+                TextField("What do you want to remember?", text: $note, axis: .vertical)
+                    .lineLimit(3...6)
+                    .padding(14)
+                    .background(Color.field, in: RoundedRectangle(cornerRadius: 14))
+            }
+            .padding()
+        }
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle(title)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) { Button("Next") { step = .feeling } }
@@ -221,7 +267,7 @@ struct LogFlowView: View {
         var generator = SystemRandomNumberGenerator()
         let spot = Scrapbook.freeSpot(avoiding: stickers.map { (x: $0.x, y: $0.y) }, using: &generator)
         let sticker = ScrapbookSticker(
-            nightID: night.id, design: StickerDesign.set(for: kind)[0], x: spot.x, y: spot.y, scale: Scrapbook.newStickerScale,
+            nightID: night.id, design: StickerDesign.set(for: kind, hasPhoto: !photoFileNames.isEmpty)[0], x: spot.x, y: spot.y, scale: Scrapbook.newStickerScale,
             rotationDegrees: Double.random(in: -12...12), layer: (stickers.map(\.layer).max() ?? 0) + 1
         )
         context.insert(sticker)
@@ -239,11 +285,11 @@ struct StickerPicker: View {
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 96))], spacing: 10) {
-            ForEach(StickerDesign.set(for: night.kind)) { design in
+            ForEach(StickerDesign.set(for: night.kind, hasPhoto: !night.photoFileNames.isEmpty)) { design in
                 Button {
                     onPick(design)
                 } label: {
-                    StickerView(design: design, title: night.title, venue: night.venue, date: night.date)
+                    StickerView(design: design, title: night.title, venue: night.venue, date: night.date, photoFileName: night.photoFileNames.first)
                         .padding(10)
                         .frame(height: 96)
                         .background(Color.paper, in: RoundedRectangle(cornerRadius: 12))
@@ -252,6 +298,65 @@ struct StickerPicker: View {
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(design == selected ? .isSelected : [])
             }
+        }
+    }
+}
+
+/// One kind of event to pick, as a small tag.
+private struct KindTag: View {
+    let label: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(label)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(isSelected ? Color.primary : Color.field, in: Capsule())
+                .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// A small printed label over a field on the blank ticket, like VENUE or DATE.
+private struct TicketField<Field: View>: View {
+    let label: String
+    @ViewBuilder let field: Field
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label).font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(1.5).foregroundStyle(.secondary)
+            field.font(.body.weight(.medium))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// An upright ticket with two half-circle bites where its bottom stub tears off.
+private struct BlankTicket: Shape {
+    static let stubHeight: CGFloat = 92
+    static let biteRadius: CGFloat = 8
+
+    nonisolated func path(in rect: CGRect) -> Path {
+        let tearY = rect.maxY - Self.stubHeight
+        let bite = CGSize(width: Self.biteRadius * 2, height: Self.biteRadius * 2)
+        var bites = Path()
+        bites.addEllipse(in: CGRect(origin: CGPoint(x: rect.minX - Self.biteRadius, y: tearY - Self.biteRadius), size: bite))
+        bites.addEllipse(in: CGRect(origin: CGPoint(x: rect.maxX - Self.biteRadius, y: tearY - Self.biteRadius), size: bite))
+        return Path(roundedRect: rect, cornerRadius: 18).subtracting(bites)
+    }
+
+    /// The dashed tear line between the two bites.
+    struct Perforation: Shape {
+        nonisolated func path(in rect: CGRect) -> Path {
+            let tearY = rect.maxY - BlankTicket.stubHeight
+            var path = Path()
+            path.move(to: CGPoint(x: rect.minX + BlankTicket.biteRadius + 4, y: tearY))
+            path.addLine(to: CGPoint(x: rect.maxX - BlankTicket.biteRadius - 4, y: tearY))
+            return path
         }
     }
 }

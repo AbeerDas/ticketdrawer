@@ -25,10 +25,10 @@ struct NightCard: View {
                     .foregroundStyle(.white)
                     .frame(width: TicketStub.stubWidth)
                     .frame(maxHeight: .infinity)
-                    .background(.black.opacity(0.35))
+                    .background(.black.opacity(0.15))
             }
-            .overlay { TicketStub.Perforation().stroke(.white.opacity(0.5), style: StrokeStyle(lineWidth: 1, dash: [3, 4])) }
-            .clipShape(TicketStub(), style: FillStyle(eoFill: true))
+            .overlay { TicketStub.Perforation().stroke(.white.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: [2, 4])) }
+            .clipShape(TicketStub())
             .accessibilityElement(children: .combine)
     }
 }
@@ -36,15 +36,15 @@ struct NightCard: View {
 /// A rounded card with two half-circle bites where the stub tears off, like a real ticket.
 struct TicketStub: Shape {
     static let stubWidth: CGFloat = 64
-    static let biteRadius: CGFloat = 7
+    static let biteRadius: CGFloat = 4
 
     nonisolated func path(in rect: CGRect) -> Path {
         let tearX = rect.maxX - Self.stubWidth
         let bite = CGSize(width: Self.biteRadius * 2, height: Self.biteRadius * 2)
-        var path = Path(roundedRect: rect, cornerRadius: 12)
-        path.addEllipse(in: CGRect(origin: CGPoint(x: tearX - Self.biteRadius, y: rect.minY - Self.biteRadius), size: bite))
-        path.addEllipse(in: CGRect(origin: CGPoint(x: tearX - Self.biteRadius, y: rect.maxY - Self.biteRadius), size: bite))
-        return path
+        var bites = Path()
+        bites.addEllipse(in: CGRect(origin: CGPoint(x: tearX - Self.biteRadius, y: rect.minY - Self.biteRadius), size: bite))
+        bites.addEllipse(in: CGRect(origin: CGPoint(x: tearX - Self.biteRadius, y: rect.maxY - Self.biteRadius), size: bite))
+        return Path(roundedRect: rect, cornerRadius: 12).subtracting(bites)
     }
 
     /// The dashed tear line between the two bites.

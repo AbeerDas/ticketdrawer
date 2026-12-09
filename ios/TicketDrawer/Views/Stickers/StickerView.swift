@@ -6,6 +6,8 @@ struct StickerView: View {
     let title: String
     let venue: String
     let date: Date
+    /// The night's first photo, shown by the photo print design.
+    var photoFileName: String?
 
     var body: some View {
         let size = canvasSize
@@ -15,6 +17,7 @@ struct StickerView: View {
                 GeometryReader { geometry in
                     art
                         .frame(width: size.width, height: size.height)
+                        .modifier(DieCutEdge())
                         .scaleEffect(geometry.size.width / size.width)
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
@@ -29,6 +32,7 @@ struct StickerView: View {
     /// The size each design is drawn at before it's scaled to fit.
     private var canvasSize: CGSize {
         switch design {
+        case .photo: CGSize(width: 120, height: 146)
         case .badge, .sun: CGSize(width: 120, height: 120)
         case .ribbon: CGSize(width: 200, height: 70)
         case .stamp: CGSize(width: 170, height: 92)
@@ -43,6 +47,26 @@ struct StickerView: View {
 
     @ViewBuilder private var art: some View {
         switch design {
+        case .photo:
+            VStack(spacing: 6) {
+                Group {
+                    if let photoFileName, let image = MediaStore.image(named: photoFileName) {
+                        Image(uiImage: image).resizable().scaledToFill()
+                    } else {
+                        Color(hex: 0x2A0D18)
+                    }
+                }
+                .frame(width: 104, height: 104)
+                .clipped()
+                Text(title.lowercased()).font(.system(size: 11, design: .serif).italic()).foregroundStyle(Color.ink)
+                    .lineLimit(1).minimumScaleFactor(0.6).frame(width: 104)
+            }
+            .padding(.top, 8).padding(.bottom, 10)
+            .background(Color(hex: 0xFFFDF8))
+            .overlay(alignment: .top) {
+                Rectangle().fill(Color(hex: 0xF3B6C6).opacity(0.75)).frame(width: 44, height: 14)
+                    .rotationEffect(.degrees(-4)).offset(y: -6)
+            }
         case .badge:
             ZStack {
                 Circle().fill(ink).padding(4)
@@ -130,6 +154,18 @@ struct StickerView: View {
                 MaskFace(fill: ink, smiling: false).frame(width: 76, height: 92).rotationEffect(.degrees(12)).offset(x: 27)
             }
         }
+    }
+}
+
+/// A thin white border and a soft shadow around the drawing's outline, like a die-cut vinyl sticker.
+private struct DieCutEdge: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .shadow(color: .white, radius: 0, x: 2, y: 0)
+            .shadow(color: .white, radius: 0, x: -2, y: 0)
+            .shadow(color: .white, radius: 0, x: 0, y: 2)
+            .shadow(color: .white, radius: 0, x: 0, y: -2)
+            .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
     }
 }
 

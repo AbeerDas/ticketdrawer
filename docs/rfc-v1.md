@@ -23,7 +23,7 @@ Three tabs, the same as the prototype.
 | --- | --- |
 | Drawer | The home screen, under the TicketDrawer name. One ticket stub per night with its photos and videos. Switches between by date and by rank, and filters by kind from a menu. |
 | Log | Search for tonight's event, or make its page if nobody has. Then rate, rank and add media. |
-| Profile | Your name and a one-line count of your nights, then the scrapbook. |
+| Profile | Your name and how many nights you've been to, then the scrapbook, which can be shared as a picture, then every photo and video from every night. |
 
 Each event page opens from its card in the drawer or from search. An Events tab would show only what other people happened to log, since there is no outside catalogue, so it waits until friends and a feed exist.
 

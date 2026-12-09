@@ -1,21 +1,43 @@
 # Agent setup for the build
 
-Notes behind this are in `research_notes/Dev setup/agent_skills.md`. Checked on GitHub on 8 December 2026.
+Notes behind this are in `research_notes/Dev setup/native_skills.md` for Swift and Kotlin, and `research_notes/Dev setup/agent_skills.md` for the general packs. Checked on GitHub on 8 December 2026.
 
-This was written while the app was planned in Expo. The plan has since moved to Swift and Kotlin, so the Expo and React Native skills below no longer apply, and Swift and Kotlin skills haven't been looked for yet.
+The app is Swift for iPhone first, then Kotlin for Android. Official tools from Apple, Google and Anthropic cover most of what an agent needs, so community packs fill only the gaps.
 
-## Recommended starter set
+## Before anything
+
+Install Xcode from the Mac App Store. It's free. This Mac has only Apple's command line tools, and every iPhone tool below needs the full Xcode. Android Studio waits until the Android step.
+
+## For the iPhone app
 
 | What | How | Why |
 | --- | --- | --- |
-| `AGENTS.md` written for this repo, with `CLAUDE.md` importing it | Committed | Codex, Cursor and Copilot read `AGENTS.md`. Claude Code reads `CLAUDE.md`, so the one-line import covers both. |
-| Expo's official skills | Plugin, `claude plugin install expo@claude-plugins-official` | MIT, 25 skills for Expo Router, builds, updates and store submission, updated daily. A plugin keeps pace with Expo releases. It also connects to Expo's server, which can start builds that use paid build minutes, so switch that on deliberately. |
-| Callstack's React Native performance skill | Committed as files, with its licence | MIT, small and slow to change. As files, every agent sees it. |
-| superpowers | Plugin on your own machine, not committed | Planning, tests first, debugging and review. Its start-up script only loads one instruction file. Matt Pocock's skills are a lighter alternative. Pick one, since two rulebooks compete. |
-| Anthropic's commit-commands and pr-review-toolkit | Plugins, once pull requests start | Small and official |
+| `AGENTS.md` with `CLAUDE.md` importing it | Committed | Codex, Cursor and Copilot read `AGENTS.md`, and Claude Code reads `CLAUDE.md`. |
+| Apple's Xcode plugin | `/plugin install xcode@claude-plugins-official` | Made by Apple and listed in Claude Code's official marketplace. The agent builds, runs and tests the app, renders SwiftUI previews, drives the simulator and searches Apple's docs. It comes from the installed Xcode, so it updates with Xcode. If that Xcode doesn't have it yet, Apple's MCP bridge does the same job with `claude mcp add --transport stdio xcode -- xcrun mcpbridge`. |
+| Anthropic's swift-lsp | `/plugin install swift-lsp@claude-plugins-official` | Lets the agent jump to definitions and see errors in Swift files without a full build. Works with the SourceKit-LSP that Xcode already includes. |
+| Paul Hudson's SwiftUI Pro skill | Plugin from https://github.com/twostraws/SwiftUI-Agent-Skill | MIT, the most used SwiftUI skill, covering views, data, navigation, performance and accessibility. Antoine van der Lee's SwiftUI skill is the alternative. Pick one, since two rulebooks compete. |
+| Supabase's skills | Plugin from https://github.com/supabase/agent-skills | MIT and official. Covers Supabase and Postgres practice, including row level security and the database functions both apps call. |
+| Cloudflare's skills | `/plugin install cloudflare@claude-plugins-official` | Official, for the upload Worker and R2. Take the Workers and Wrangler skills and leave the other 23. |
+
+## For the Android app
+
+| What | How | Why |
+| --- | --- | --- |
+| Google's Android skills | `/plugin marketplace add android/skills`, then `/plugin install android-skills@android-skills` | Apache-2.0 and official. It includes a skill for moving an iOS app to Android, which is the Android step itself, plus Compose performance, the profiler and testing setup. |
+| Anthropic's kotlin-lsp | `brew install JetBrains/utils/kotlin-lsp`, then `/plugin install kotlin-lsp@claude-plugins-official` | Same as swift-lsp, for Kotlin |
+| Mobile MCP | MCP server from https://github.com/mobile-next/mobile-mcp | Apache-2.0. Lets the agent tap, swipe and screenshot on the Android emulator, and on the iPhone simulator too, so one agent can check the same flow on both. |
+
+## Later
+
+| What | When |
+| --- | --- |
+| Sentry's plugin, `sentry@claude-plugins-official` | Once crash reports are set up, so the agent can read a crash's stack trace |
+| superpowers or Matt Pocock's skills, on your own machine | Planning, tests first and review. Pick one. See `agent_skills.md`. |
+| Anthropic's commit-commands and pr-review-toolkit | Once pull requests start |
 
 ## Watch out for
 
-- **Licences.** Expo, Callstack, superpowers, Matt Pocock and wshobson are MIT, so copies are fine with the licence notice. Anthropic's skills are Apache 2.0. Six of Software Mansion's 11 skills state no licence. awesome-claude-code forbids changed copies and commercial use.
-- **Size.** wshobson has 93 plugins and 185 skills, and two plugins run hooks. Take one plugin, never the whole set.
-- **Stale lists.** Some curated lists have had no commits since spring 2026.
+- **The Supabase plugin can run SQL.** It's a community plugin that connects the agent to a Supabase project. Point it at a test project, never the one real users are on.
+- **Licences.** Everything recommended here is MIT or Apache-2.0, or is Apple's own plugin. A few popular packs have no readable licence and are listed as passed over in the notes.
+- **Skills go stale.** Google expects skills to become unnecessary as models improve. Drop one when the agent does fine without it.
+- **The Expo packs no longer apply.** Expo's skills and Callstack's React Native skill from the first version of this page were for the Expo plan.

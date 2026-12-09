@@ -78,7 +78,7 @@ Stickers attach to performers, not events, so an event's performer has to be a r
 | Web hosting, later | Cloudflare Pages on its free plan | The web version sits with R2 and the Worker on one account |
 | Crash reports | Sentry free plan | Know when the app breaks on someone's phone, with libraries for both Swift and Kotlin |
 | Running the app while building | The iPhone simulator in Xcode and the Android emulator in Android Studio | Free, with no Apple or Google account |
-| Letting a coding agent test | A mobile MCP server, which lets an agent open the simulators, tap through screens and take screenshots | The agent checks its own work on a real app screen |
+| Letting a coding agent test | Apple's Xcode plugin for Claude Code on iPhone, and Mobile MCP on Android | The agent builds the app, taps through screens and takes screenshots, so it checks its own work on a real app screen. See `research/dev-setup.md`. |
 | Finding slow screens | Xcode Instruments on iPhone, Android Studio's profiler on Android | Shows which part of a screen drops frames, such as the scrapbook while dragging |
 
 ### Why Swift and Kotlin over Expo

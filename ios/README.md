@@ -10,6 +10,7 @@ The iPhone app, in Swift and SwiftUI. It needs Xcode 26 or later and runs on iOS
 - **Logging.** The details and photos go on a blank ticket. Then a score per part, how it felt, and "which was better" picks that place it in the ranking.
 - **Scrapbook.** Each new night adds a sticker in the emptiest spot on a journal page of cream paper, gingham and torn kraft paper. A night with photos can use a taped print of its first photo as its sticker. In Arrange a sticker moves, resizes, turns and swaps for another from its set.
 - **Night pages.** Photos, score, place in the ranking, part scores and the note, with photos to add and a delete.
+- **Banners.** Any night can have its own picture behind its ticket, picked when logging or from the night's page and shown dimmed so the name stays readable. Without one, the night's first photo is used.
 
 Everything is saved on the phone with SwiftData. A first launch adds eight made-up sample nights, with drawn stage-light pictures standing in for photos.
 

@@ -22,6 +22,9 @@ struct LogFlowView: View {
     @State private var note = ""
     @State private var pickedPhotos: [PhotosPickerItem] = []
     @State private var photoFileNames: [String] = []
+    @State private var bannerFileName: String?
+    @State private var isPickingBanner = false
+    @State private var pickedBanner: PhotosPickerItem?
     @State private var band = RankingBand.loved
     @State private var search: RankingSearch?
     @State private var newNight: Night?
@@ -60,8 +63,17 @@ struct LogFlowView: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("ADMIT ONE").font(.system(size: 11, weight: .medium, design: .monospaced)).tracking(2)
-                        .foregroundStyle(kind.posterColors[0])
+                    HStack {
+                        Text("ADMIT ONE").font(.system(size: 11, weight: .medium, design: .monospaced)).tracking(2)
+                            .foregroundStyle(kind.posterColors[0])
+                        Spacer()
+                        Button(bannerFileName == nil ? "Add banner" : "Change banner", systemImage: "photo") { isPickingBanner = true }
+                            .font(.caption.weight(.semibold))
+                    }
+                    if bannerFileName != nil {
+                        BannerPreview(fileName: bannerFileName, kind: kind, title: title)
+                            .onTapGesture { isPickingBanner = true }
+                    }
                     TextField(kind == .festival ? "Festival and day" : "Who performed", text: $title)
                         .font(.poster(32))
                     HStack(alignment: .top, spacing: 14) {
@@ -91,6 +103,16 @@ struct LogFlowView: View {
         }
         .onChange(of: pickedPhotos) { _, items in
             Task { await savePhotos(items) }
+        }
+        .photosPicker(isPresented: $isPickingBanner, selection: $pickedBanner, matching: .images)
+        .onChange(of: pickedBanner) { _, item in
+            Task {
+                guard let item, let data = try? await item.loadTransferable(type: Data.self),
+                      let name = try? MediaStore.savePhoto(data) else { return }
+                bannerFileName.map(MediaStore.delete(named:))
+                bannerFileName = name
+                pickedBanner = nil
+            }
         }
     }
 
@@ -259,7 +281,7 @@ struct LogFlowView: View {
         let night = Night(
             kind: kind, title: title.trimmingCharacters(in: .whitespaces), venue: venue.trimmingCharacters(in: .whitespaces),
             city: city.trimmingCharacters(in: .whitespaces), date: date, band: band, partScores: partScores, note: note,
-            photoFileNames: photoFileNames
+            photoFileNames: photoFileNames, bannerFileName: bannerFileName
         )
         Ranking.insert(night, positionInBand: search.positionInBand, among: nights)
         context.insert(night)

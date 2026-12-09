@@ -11,6 +11,8 @@ struct NightDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var pickedPhotos: [PhotosPickerItem] = []
     @State private var isConfirmingDelete = false
+    @State private var isPickingBanner = false
+    @State private var pickedBanner: PhotosPickerItem?
 
     var body: some View {
         ScrollView {
@@ -22,6 +24,7 @@ struct NightDetailView: View {
                     Text(night.title.uppercased()).font(.poster(34))
                     Text("\(night.venue), \(night.city)").foregroundStyle(.secondary)
                 }
+                banner
                 ranking
                 partScores
                 if !night.note.isEmpty {
@@ -39,6 +42,10 @@ struct NightDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: pickedPhotos) { _, items in
             Task { await addPhotos(items) }
+        }
+        .photosPicker(isPresented: $isPickingBanner, selection: $pickedBanner, matching: .images)
+        .onChange(of: pickedBanner) { _, item in
+            Task { await setBanner(item) }
         }
         .confirmationDialog("Delete \(night.title)?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: delete)
@@ -61,6 +68,38 @@ struct NightDetailView: View {
         .tabViewStyle(.page)
         .aspectRatio(1, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    /// The picture behind this night's ticket, with a way to pick a new one or go back to the first photo.
+    private var banner: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("BANNER").font(.system(size: 11, weight: .medium, design: .monospaced)).tracking(1).foregroundStyle(.secondary)
+                Spacer()
+                if night.bannerFileName != nil {
+                    Button("Remove") { removeBanner() }.font(.subheadline)
+                }
+                Button(night.bannerFileName == nil ? "Choose banner" : "Change") { isPickingBanner = true }
+                    .font(.subheadline.weight(.semibold))
+            }
+            BannerPreview(fileName: night.coverFileName, kind: night.kind, title: night.title)
+                .onTapGesture { isPickingBanner = true }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel("Banner for \(night.title)")
+        }
+    }
+
+    private func setBanner(_ item: PhotosPickerItem?) async {
+        guard let item, let data = try? await item.loadTransferable(type: Data.self),
+              let name = try? MediaStore.savePhoto(data) else { return }
+        night.bannerFileName.map(MediaStore.delete(named:))
+        night.bannerFileName = name
+        pickedBanner = nil
+    }
+
+    private func removeBanner() {
+        night.bannerFileName.map(MediaStore.delete(named:))
+        night.bannerFileName = nil
     }
 
     private var ranking: some View {
@@ -102,6 +141,7 @@ struct NightDetailView: View {
         Ranking.remove(night, among: nights)
         for sticker in stickers where sticker.nightID == night.id { context.delete(sticker) }
         night.photoFileNames.forEach(MediaStore.delete(named:))
+        night.bannerFileName.map(MediaStore.delete(named:))
         context.delete(night)
         dismiss()
     }

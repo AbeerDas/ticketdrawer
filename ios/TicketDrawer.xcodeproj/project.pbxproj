@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */; };
 		17B3D34D61FE9FCFE83413E9 /* Scrapbook.swift in Sources */ = {isa = PBXBuildFile; fileRef = A427A25B8FE321A4977D0B9A /* Scrapbook.swift */; };
+		1D22E689EFCA0A237DE5128F /* NightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5190C6CD9CDDE497260CCE /* NightTests.swift */; };
 		2301BF206DE20219887E89B3 /* StickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE830D70C860FB99CAA60FA /* StickerView.swift */; };
 		2DA2A1D6AF12C35683CA6B27 /* EventKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9C64E1D9814B074865FB62 /* EventKind.swift */; };
 		3153254E247C62AF6E490467 /* StickerDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5575BA1E33D0C93F8326FAA0 /* StickerDesign.swift */; };
@@ -49,6 +50,7 @@
 
 /* Begin PBXFileReference section */
 		0110DB518E7D405867335660 /* LogFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFlowView.swift; sourceTree = "<group>"; };
+		0F5190C6CD9CDDE497260CCE /* NightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightTests.swift; sourceTree = "<group>"; };
 		30709523C5193E09246E36D0 /* TicketDrawerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketDrawerApp.swift; sourceTree = "<group>"; };
 		3AD6F5AE38DE420F56F6976E /* MediaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaStore.swift; sourceTree = "<group>"; };
 		4107C67585AC44BE499B1848 /* Night.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Night.swift; sourceTree = "<group>"; };
@@ -178,6 +180,7 @@
 		C248F6419F44E556A1D3B352 /* TicketDrawerTests */ = {
 			isa = PBXGroup;
 			children = (
+				0F5190C6CD9CDDE497260CCE /* NightTests.swift */,
 				C12AAF9A562A40C5BF74D3A2 /* RankingTests.swift */,
 				980F03F7BD45F815B599C5EB /* ScrapbookTests.swift */,
 			);
@@ -343,6 +346,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D22E689EFCA0A237DE5128F /* NightTests.swift in Sources */,
 				1608D326F9ACF7569F508F39 /* RankingTests.swift in Sources */,
 				82B0BF107173D4D429C08CA6 /* ScrapbookTests.swift in Sources */,
 			);

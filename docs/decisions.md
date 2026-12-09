@@ -14,11 +14,13 @@
 | 8 | The creator edits freely until someone else logs it, then edits need a reason and go in a public history | Cheapest moderation for a small team, as on TMDB and setlist.fm. |
 | 9 | Start with concerts, festivals, comedy and theatre. Sports comes later. | Games need teams and final scores, which nothing else needs. |
 | 10 | The diary and the ranking are one screen, switched between by date and by rank | One home for everything you logged, and one less tab. |
-| 11 | Build with Expo, one codebase for iPhone, Android and web | One person can ship all three. See `rfc-v1.md`. |
-| 12 | Supabase for accounts, the database and photo and video storage | Free to start, and rankings and duplicate checks are ordinary database questions. |
+| 11 | Build with Expo, one codebase for iPhone, Android and web | One person can ship all three. Swift and Kotlin were weighed and would make the web version a third app. See `rfc-v1.md`. |
+| 12 | Supabase for accounts and the database | Free to start, and rankings and duplicate checks are ordinary database questions. |
 | 13 | v1 is logging, the scrapbook, accounts, and photos and videos | Friends, sports and payments wait. See `rfc-v1.md`. |
 | 14 | The profile is one scrapbook page with one sticker from every night | Simple to build and easy to show off. More pages are a membership idea in `ideas.md`. |
 | 15 | The app is called TicketDrawer, after the drawer people keep old ticket stubs in | Encore was taken by four apps. The name fits keeping nights more than reviewing them. See `research/legal-and-naming.md`. |
+| 16 | Photos, videos and stickers live in Cloudflare R2, uploaded through a small Cloudflare Worker | R2 charges nothing for downloads, which are the cost that grows with every card someone scrolls past. |
+| 17 | Build and test on phones first, with no web proof of concept | The clickable prototype already covers the web. Simulators and your own phones cost nothing, and the paid Apple account waits until friends test. |
 
 ## Open
 

@@ -39,11 +39,15 @@ The app has three tabs.
 | Part | Pick |
 | --- | --- |
 | App for iPhone, Android and web | Expo, which is React Native with TypeScript |
-| Accounts, database and photo storage | Supabase |
+| Accounts and database | Supabase |
+| Photos, videos and stickers | Cloudflare R2, which charges nothing for downloads, with a small Cloudflare Worker that gives out upload permission |
+| Web hosting | Cloudflare Pages |
 | Builds and app store submission | EAS, Expo's build service |
 | Crash reports | Sentry |
 
-It costs nothing to start. The Apple developer account is $99 a year, Google Play is $25 once and Supabase moves to $25 a month once real users arrive. Details and reasons are in `docs/rfc-v1.md`.
+Swift for iPhone and Kotlin for Android were weighed against Expo. They run faster, but the web version would become a third app built from scratch. `docs/rfc-v1.md` has the full trade-off.
+
+It costs nothing to start. The app runs free on the iPhone simulator, the Android emulator and your own phones. On iPhone a free build stops opening after 7 days and needs rebuilding. The Apple developer account, $99 a year, is needed once friends with iPhones test it. Google Play is $25 once, for the store release.
 
 ## Where things are
 
@@ -63,7 +67,7 @@ It costs nothing to start. The Apple developer account is $99 a year, Google Pla
 | Area | State |
 | --- | --- |
 | Concept | First draft |
-| Decisions | Fifteen made, eight open |
+| Decisions | Seventeen made, eight open |
 | Research | Data sources, the catalogue flow, naming, the stack and agent setup done. Competitors has questions only. |
 | Prototype | One clickable phone prototype with diary cards, photos and videos, logging, ranking and the scrapbook |
 | App | Not started |
@@ -78,9 +82,13 @@ It costs nothing to start. The Apple developer account is $99 a year, Google Pla
 
 1. Register ticketdrawer.app and the social handles.
 2. Show the prototype to five people who go to a lot of shows.
-3. Set up the Supabase project and the Apple and Google developer accounts.
-4. Start the Expo app with sign in, the diary and photo upload.
-5. Gather a first set of stickers for about 20 artists, kept in Supabase storage and never in this repo.
+3. Build the Expo app on the iPhone simulator and Android emulator, with sign in by email and Google, logging, the diary and the scrapbook. Free.
+4. Run it on your own iPhone and Android phone. Free.
+5. Add photos and videos with Supabase, R2 and the upload Worker, all on free plans.
+6. Buy the Apple developer account, add Sign in with Apple and send builds to friends through TestFlight.
+7. Export the same app as the web version, then release to the App Store and Google Play.
+
+Gather a first set of stickers for about 20 artists along the way. They're kept in R2 and never in this repo. The full order and what each step costs are in `docs/rfc-v1.md`.
 
 ## Ground rules
 

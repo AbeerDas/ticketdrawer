@@ -14,4 +14,4 @@ Expo (React Native) builds all three from one codebase and runs on a phone throu
 
 ## Findings
 
-Decided on 8 December 2026. Expo for the app and Supabase for accounts, the database and storage. Prices and reasons are in `docs/rfc-v1.md`. Push alerts were not looked at, since v1 has none.
+Decided on 8 December 2026. Expo for the app, Supabase for accounts and the database, and Cloudflare R2 for photos and videos, since R2 charges nothing for downloads. Building and testing on simulators and your own phones is free. The paid Apple account is needed for Sign in with Apple and for TestFlight. Prices, reasons and the order of work are in `docs/rfc-v1.md`. Push alerts were not looked at, since v1 has none.

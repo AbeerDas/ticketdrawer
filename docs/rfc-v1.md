@@ -35,7 +35,7 @@ Each event page opens from its card in the diary or from search. An Events tab w
 2. Pick a username and a display name.
 3. Land on an empty diary with a prompt to log your first night.
 
-Apple requires Sign in with Apple on iPhone when an app offers Google sign in, so all three are there from the start.
+Apple requires Sign in with Apple on iPhone when an app offers Google sign in, so all three are there by the App Store release. Sign in with Apple only works once the paid Apple developer account exists, so builds before that offer email and Google only.
 
 ### Logging a night
 
@@ -53,7 +53,7 @@ If you logged The Weeknd, you get that artist's sticker set. A night with no set
 
 ### Stickers
 
-Stickers are PNG files with see-through backgrounds, at most 512 pixels on the long side. Each set belongs to a performer, or to a kind of event for the house sets. A person on the team uploads sets through a simple admin page, or straight into storage for now. Sticker files never go in the code repo, which is public.
+Stickers are PNG files with see-through backgrounds, at most 512 pixels on the long side. Each set belongs to a performer, or to a kind of event for the house sets. A person on the team uploads sets through a simple admin page, or straight into R2 for now. Sticker files never go in the code repo, which is public.
 
 Stickers attach to performers, not events, so an event's performer has to be a record of its own, not just text on the page. When someone makes a new event page, the performer field suggests performers that already exist, so "The Weeknd" and "the weeknd" end up as one performer with one sticker set.
 
@@ -70,14 +70,34 @@ Stickers attach to performers, not events, so an event's performer has to be a r
 | Accounts | Supabase Auth | Apple, Google and email codes built in |
 | Database | Supabase Postgres | Events, logs, rankings and duplicate checks are plain tables and queries |
 | Who can read what | Postgres row level security | Your log is yours, the event page is shared, rules sit beside the data |
-| Photos, videos, stickers | Supabase Storage | Same sign in and same rules as the database |
+| Photos, videos, stickers | Cloudflare R2 | Free to download from, so the cost of scrolling past photos stays at zero. See Storing photos and videos. |
+| Upload permission | A small Cloudflare Worker | Checks the person's Supabase sign in and hands the phone a one-time link to upload one file straight to R2 |
 | Builds and app store submission | EAS, Expo's build service | Free plan has a monthly allowance of builds |
-| Web hosting | Any static host, such as Vercel or Netlify on a free plan | The web app is a static site that talks to Supabase |
+| Web hosting | Cloudflare Pages on its free plan | The web app is a static site that talks to Supabase, and it sits with R2 and the Worker on one account |
 | Crash reports | Sentry free plan | Know when the app breaks on someone's phone |
+| Running the app while building | Expo development builds, run in the iPhone simulator through Xcode and the Android emulator through Android Studio | The same native project a store build uses, with no Expo Go limits |
+| Letting a coding agent test | A mobile MCP server, which lets an agent open the simulators, tap through screens and take screenshots | The agent checks its own work on a real app screen |
+| Finding slow screens | Xcode Instruments on iPhone, Android Studio's profiler on Android | Shows which part of a screen drops frames, such as the scrapbook while dragging |
 
 ### Why not Swift and Kotlin
 
-They would give the best feel on each phone, but that means three apps for one person to build. Expo can drop down to native code later for one screen if the scrapbook needs it.
+A friend who ships a React Native app made with Expo recommends Swift for iPhone and Kotlin for Android instead. Their reasons are below.
+
+- **It's faster.** Native apps run faster, and animations are easier to get right.
+- **AI makes two apps cheaper.** With a good AI coding plan, writing the app twice costs much less than it used to.
+- **Better tools.** Xcode's tools for finding slow code work best on a native app.
+
+Their own app moved off Expo's managed setup. They now build and test it through Xcode for iPhone and Gradle for Android, because Expo got in the way.
+
+Expo stays the pick for v1 for three reasons.
+
+- **The web version.** Swift and Kotlin make two apps, and the web version would be a third, written from scratch. Expo makes all three from one codebase.
+- **One version of each rule.** Every rule, like how a ranking places a night or how a duplicate event is caught, would live in two places and could drift apart.
+- **The scrapbook is light work.** Gesture Handler and Reanimated run drags and pinches on the phone's own animation thread, which is enough for a page of stickers.
+
+Expo's development builds produce the same Xcode and Gradle projects a native app has. So testing through Xcode and Gradle, and profiling with Instruments, work the same way without leaving Expo.
+
+Swift becomes the better pick if v1 drops Android and the web and ships on iPhone only. Kotlin would then wait for later.
 
 ### Why Supabase over Firebase
 
@@ -102,13 +122,17 @@ Rankings, duplicate checks and "every event at this venue on this night" are ord
 
 Photos shrink on the phone to about 2,000 pixels wide, roughly 400 KB each. Videos are capped at 30 seconds and 720p, roughly 8 MB each. That is short enough to keep costs low and long enough for the best song.
 
-| Stage | Plan | Holds | Cost |
+Files go to Cloudflare R2 rather than Supabase Storage. Downloads are what cost money as an app grows, because every time someone scrolls past a card the phone fetches its photos. Supabase charges for those downloads past 5 GB a month on its free plan, which is about 12,000 photo views. R2 charges nothing for downloads at any size.
+
+To upload, the phone asks the Worker for permission. The Worker checks who the person is with Supabase and gives back a link that uploads one file to that person's folder. The phone sends the file straight to R2.
+
+| Stage | Where files live | Holds | Cost |
 | --- | --- | --- | --- |
-| Friends testing | Supabase free | 1 GB of files, about 100 nights with four photos and one clip each | $0. Projects pause after a week with no use. |
-| First real users | Supabase Pro | 100 GB of files and 250 GB of downloads a month, about 10,000 such nights | $25 a month, then about 2 cents per extra GB stored and 9 cents per extra GB downloaded |
+| Friends testing | R2 free allowance | 10 GB, about 1,000 nights with four photos and one clip each | $0 |
+| First real users | R2 paid | Anything past 10 GB | 1.5 cents per GB a month, so 100 GB, about 10,000 nights, is about $1.35 a month. Downloads are free. |
 | Lots of video | Move video to Cloudflare Stream | Stream converts and plays video at every size | $5 per 1,000 minutes stored, $1 per 1,000 minutes watched |
 
-Downloads are what cost money as the app grows, because every time someone scrolls past a card the phone fetches its photos. The cards load small previews first and full photos only when opened.
+The cards load small previews first and full photos only when opened, which keeps phones fast on venue Wi-Fi.
 
 ## Costs to launch
 
@@ -116,9 +140,35 @@ Downloads are what cost money as the app grows, because every time someone scrol
 | --- | --- |
 | Apple developer account | $99 a year |
 | Google Play developer account | $25 once |
-| Supabase | Free, then $25 a month |
+| Supabase | Free, then $25 a month once the free plan's limits or its pause after a week unused get in the way |
+| Cloudflare R2 and Workers | Free up to 10 GB of files and 100,000 Worker requests a day |
 | Expo builds | Free within the monthly allowance |
 | Domain | About $15 a year for a .app |
+
+## Testing on phones before the stores
+
+Nothing has to be published to test on real phones, and nothing has to be paid for to start.
+
+| Phone | Free | Needs the paid account |
+| --- | --- | --- |
+| iPhone simulator on a Mac | Everything, with no Apple account | Nothing |
+| Your own iPhone | A build from Xcode signed with a free Apple ID. It stops opening after 7 days and needs rebuilding, and one iPhone takes at most 3 such apps. | Sign in with Apple, push alerts, payments, builds that last a year, and sending builds to friends through TestFlight |
+| Android emulator | Everything | Nothing |
+| Your own Android phone | Install over a USB cable, which Google's new developer checks leave alone | Nothing until the Play Store |
+| Friends' Android phones | Send them the app file. Google's free account for hobbyists covers a few phones once its developer checks reach their country. | The Play Store's $25 account for its testing tracks |
+
+The paid Apple account, $99 a year, is needed once friends with iPhones test the app, since TestFlight is the only easy way to get it onto their phones.
+
+## Order of work
+
+1. **Build on the simulators.** Expo development builds on the iPhone simulator and Android emulator. Sign in with email codes and Google, logging, the diary and the scrapbook. Costs nothing.
+2. **Try it on your own phones.** Install it on your own iPhone from Xcode with a free Apple ID, and on an Android phone over USB. Costs nothing.
+3. **Put photos and videos in.** Supabase, R2 and the upload Worker, all on free plans.
+4. **Friends test.** Buy the Apple developer account, add Sign in with Apple, and send builds through TestFlight. Android friends get the app file. $99.
+5. **The web version.** The same Expo app exported as a website in a phone frame.
+6. **The stores.** App Store and Google Play release. $25 more for Google Play.
+
+There is no web proof of concept first. The clickable prototype already does that job, and a web build doesn't help with what still needs proving, like how the camera roll, video and dragging stickers feel on a real phone.
 
 ## Risks
 
@@ -129,7 +179,6 @@ Downloads are what cost money as the app grows, because every time someone scrol
 
 ## Questions this RFC leaves open
 
-- Whether the first version ships to the app stores or to friends through TestFlight and Android testing links first.
 - Whether stickers can only be placed, or also drawn on and written over.
 - Whether the scrapbook can be shared as an image to Instagram stories in v1.
 - Who sees your log. Public by default like Letterboxd, or private until friends exist.
@@ -139,3 +188,7 @@ Downloads are what cost money as the app grows, because every time someone scrol
 - Supabase pricing, https://supabase.com/pricing
 - Expo pricing, https://expo.dev/pricing
 - Cloudflare Stream pricing, https://developers.cloudflare.com/stream/pricing
+- Cloudflare R2 pricing, https://developers.cloudflare.com/r2/pricing/
+- Cloudflare Workers limits, https://developers.cloudflare.com/workers/platform/limits/
+- Expo on the free and paid Apple accounts, https://expo.dev/blog/apple-developer-program-explained-free-vs-paid
+- Android developer verification, https://developer.android.com/developer-verification/guides
